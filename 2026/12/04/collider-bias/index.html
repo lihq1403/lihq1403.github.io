@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>看看碰撞偏差：只看留下来的数据，会看到什么 | Lihq - Blog</title><meta name="author" content="Lihq,lihqing1403@gmail.com"><meta name="copyright" content="Lihq"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="只保留出错或慢的链路，为什么会看到“慢请求更稳”？从一个采样例子出发，看看碰撞偏差如何让筛选后的数据生出假关系。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="看看碰撞偏差：只看留下来的数据，会看到什么">
+<meta property="og:url" content="https://blog.lihq.xyz/2026/12/04/collider-bias/index.html">
+<meta property="og:site_name" content="Lihq - Blog">
+<meta property="og:description" content="只保留出错或慢的链路，为什么会看到“慢请求更稳”？从一个采样例子出发，看看碰撞偏差如何让筛选后的数据生出假关系。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/collider-bias/collider-bias-sampling.svg">
+<meta property="article:published_time" content="2026-12-04T07:57:00.000Z">
+<meta property="article:modified_time" content="2026-12-04T07:57:07.146Z">
+<meta property="article:author" content="Lihq">
+<meta property="article:tag" content="因果推断">
+<meta property="article:tag" content="统计">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/collider-bias/collider-bias-sampling.svg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "看看碰撞偏差：只看留下来的数据，会看到什么",
+  "url": "https://blog.lihq.xyz/2026/12/04/collider-bias/",
+  "image": "https://blog-1256184194.file.myqcloud.com/img/202612/collider-bias/collider-bias-sampling.svg",
+  "datePublished": "2026-12-04T07:57:00.000Z",
+  "dateModified": "2026-12-04T07:57:07.146Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lihq",
+      "url": "https://blog.lihq.xyz"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/images/favicon.ico"><link rel="canonical" href="https://blog.lihq.xyz/2026/12/04/collider-bias/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//hm.baidu.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f019d76492b1609705ace48062327af9";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '看看碰撞偏差：只看留下来的数据，会看到什么',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="Lihq - Blog" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://blog-1256184194.file.myqcloud.com/2019/12/23/a34b7b13cd5d8.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">37</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://blog-1256184194.file.myqcloud.com/img/202612/collider-bias/collider-bias-sampling.svg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Lihq - Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">看看碰撞偏差：只看留下来的数据，会看到什么</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">看看碰撞偏差：只看留下来的数据，会看到什么</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-04T07:57:00.000Z" title="发表于 2026-12-04 15:57:00">2026-12-04</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-04T07:57:07.146Z" title="更新于 2026-12-04 15:57:07">2026-12-04</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%88%86%E4%BA%AB/">分享</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3013</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>12 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="看看碰撞偏差：只看留下来的数据，会看到什么"><a href="#看看碰撞偏差：只看留下来的数据，会看到什么" class="headerlink" title="看看碰撞偏差：只看留下来的数据，会看到什么"></a>看看碰撞偏差：只看留下来的数据，会看到什么</h1><h2 id="缘由"><a href="#缘由" class="headerlink" title="缘由"></a>缘由</h2><p>先说一个场景。它是为这篇文章构造的，不对应任何具体项目。</p>
+<p>一个服务做尾部采样（tail-based sampling），为了省存储，只保留两类链路：出错的，或者耗时超过 P99 的。其他的直接丢掉。</p>
+<p>某天有人翻保留下来的链路，得出一个结论：</p>
+<blockquote>
+<p>出错的链路大多很快，很慢的链路大多没出错。看来慢请求反而更稳？</p>
+</blockquote>
+<p>听着有点怪，但数据确实是这么显示的。</p>
+<p>先别急着往下看，思考一下：这个结论哪里不对劲？如果手里只有这批保留数据，你会怎么检查它？</p>
+<h2 id="先算一个最小的例子"><a href="#先算一个最小的例子" class="headerlink" title="先算一个最小的例子"></a>先算一个最小的例子</h2><p>把问题简化到不能再简化。</p>
+<p>假设在全部请求里，“出错”和“慢”完全没有关系，各占一半。那么四种情况各占 25%（数字为构造）：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>慢</th>
+<th>不慢</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>出错</td>
+<td>25%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>不出错</td>
+<td>25%</td>
+<td>25%（不满足保留规则，被丢弃）</td>
+</tr>
+</tbody></table>
+<p>保留规则是“出错或者慢”，所以只有右下角那 25% 被丢掉。看看剩下的 75%：</p>
+<ul>
+<li>慢的链路里，出错的占 25 / (25 + 25) = 1/2</li>
+<li>不慢的链路里，出错的占 25 / 25 = 1</li>
+</ul>
+<p>全体里两者毫无关系，到了保留样本里，“不慢”几乎等于“一定出错”。</p>
+<p>数据没有算错，负相关是<strong>筛选规则自己造出来的</strong>。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/collider-bias/collider-bias-sampling.svg" alt="左侧为全部请求的四格表，四种情况各占 25%，右下角“不出错且不慢”被丢弃；右侧为保留样本中慢与不慢两组的出错比例，分别为 1/2 和 1；底部为“出错→被保留←慢”的因果结构"></p>
+<p><em>图 1：同一批构造数据，筛选前后。左边看不出任何关系，右边两根条形的长度却明显不同；差别全部来自被丢掉的那一格。</em></p>
+<p>换个说法可能更好理解：一条链路能留下来，总得有个理由。它不慢，那留下的理由就只能是出错。排除了一个原因，另一个原因的可能性就被推高了。</p>
+<h2 id="这个结构有名字"><a href="#这个结构有名字" class="headerlink" title="这个结构有名字"></a>这个结构有名字</h2><p>用箭头画出来是这样：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">出错 ──→ 被保留 ←── 慢</span><br></pre></td></tr></table></figure>
+
+<p>两个箭头撞在“被保留”这里，因果推断里把这种节点叫<strong>碰撞点</strong>（collider）。</p>
+<p>规则其实就一句：碰撞点不去碰它，两边相安无事；一旦只看碰撞点的某个取值，两边就会冒出关联，哪怕它们本来没有任何因果关系。</p>
+<p>这里有个反直觉的地方。很多人做分析的习惯是“多控制几个变量总没错”。那我们把三种常见结构放一起比一比：</p>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>画法</th>
+<th>对中间那个变量做条件化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>混杂</td>
+<td>A ← C → B</td>
+<td>消除虚假关联，一般应该控制</td>
+</tr>
+<tr>
+<td>中介</td>
+<td>A → C → B</td>
+<td>切掉真实因果的一段，看你要回答什么问题</td>
+</tr>
+<tr>
+<td>碰撞</td>
+<td>A → C ← B</td>
+<td>制造虚假关联，一般不应该控制</td>
+</tr>
+</tbody></table>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/collider-bias/three-structures.svg" alt="三行示意：混杂结构 A←C→B、中介结构 A→C→B、碰撞结构 A→C←B，C 均为灰色表示被条件化；碰撞结构下方有一条红色虚线连接 A 与 B，表示条件化后出现的非因果关联"></p>
+<p><em>图 2：三种结构只差箭头方向。注意第三行那条虚线：它不是因果箭头，而是“只看 C”之后在数据里冒出来的关联。</em></p>
+<p>同样是“控制一个变量”，在第一种结构里是在修正错误，在第三种结构里是在制造错误。</p>
+<p>还有一点容易忽略：“条件化”不只是在回归里多加一列。只研究住院病人、只分析某个渠道来的用户、只看进入复盘的事故，都是条件化。很多时候这一步在数据收集时就发生了，分析的人甚至不知道自己做过选择。</p>
+<h2 id="它最早出现在医院里"><a href="#它最早出现在医院里" class="headerlink" title="它最早出现在医院里"></a>它最早出现在医院里</h2><p>1946 年，统计学家约瑟夫·伯克森（Joseph Berkson）发表论文指出：两种在总人群中互相独立的疾病，如果用住院病人做样本，可能会显示出虚假的关联。他讨论的例子是胆囊炎和糖尿病。道理和上面的链路一样，得了哪种病都可能住院，“住院”就是那个碰撞点。[来源 1]</p>
+<p>所以这个现象也叫伯克森偏差或伯克森悖论。“碰撞点”这个说法来自后来 Judea Pearl 等人发展的因果图框架。两者说的是同一种机制，一个是具体发现，一个是更一般的描述方式。</p>
+<h2 id="换个领域，再看一遍"><a href="#换个领域，再看一遍" class="headerlink" title="换个领域，再看一遍"></a>换个领域，再看一遍</h2><p><strong>出生体重悖论。</strong> 美国的数据里有个奇怪现象：只看低出生体重的婴儿，母亲吸烟的那一组死亡率反而更低。难道吸烟有保护作用？</p>
+<p>Hernández-Díaz、Schisterman 和 Hernán 在 2006 年用因果图给了一个解释：低出生体重可能是吸烟造成的，也可能是别的、更危险的未测量因素造成的，比如某些严重的先天问题。只看低体重婴儿时，“不是因为吸烟”就意味着更可能是因为那些更危险的原因。[来源 2]</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/collider-bias/birth-weight-paradox.svg" alt="因果图：母亲吸烟和其他更危险的未测量因素都指向低出生体重，低出生体重、母亲吸烟和其他因素都指向婴儿死亡；低出生体重为灰色，表示只分析这一组；吸烟与其他因素之间有一条红色虚线，表示在该组内被诱导出的负相关"></p>
+<p><em>图 3：把它和图 1 对照着看，“低出生体重”的位置和“被保留”一模一样。在灰色这一组里，吸烟的婴儿“更少带着那些更危险的因素”，于是吸烟看起来像在保护婴儿。图为示意，箭头表示假设的因果方向，不表示效应大小。</em></p>
+<p>后来的文献把这类机制称为碰撞分层偏差。需要说明，这是被广泛接受的一种解释，不等于唯一可能的机制。</p>
+<p><strong>新冠早期研究。</strong> Griffith 等人在 2020 年提醒：早期很多关于新冠风险因素的研究，样本是“做了检测的人”或“住院的人”。他们用英国生物样本库的数据说明，做检测的人在遗传、行为、心血管和人口学等多种特征上都经过了很强的筛选。如果某个特征和感染都会提高被检测的概率，在检测人群里分析两者的关系就可能出偏差。作者也提到事后有敏感性分析可以做，但更根本的办法是在研究设计阶段就采用合适的抽样。[来源 3]</p>
+<p><strong>一个日常版本。</strong> 有人说“好看的人往往不好相处”。假设你只会和“要么好看、要么好相处”的人深入来往，那么在你的交往圈里，这两者就会显得负相关，结构和开头那张表一模一样。当然，这只说明这种印象可能是筛选造成的，不能反过来证明现实中两者一定无关。</p>
+<p>那么想一想：这三个例子里，碰撞点分别是什么？哪个是研究者自己选的，哪个是数据产生的过程替人选好的？</p>
+<h2 id="别把它当万能钥匙"><a href="#别把它当万能钥匙" class="headerlink" title="别把它当万能钥匙"></a>别把它当万能钥匙</h2><p>学会一个新概念，最容易犯的错就是看什么都像它。这里有几条边界。</p>
+<p><strong>不是所有筛选都会制造假关系。</strong> 如果只保留出错的链路，“慢不慢”根本不影响是否被保留，那么在保留样本里，出错和慢的关系不会因为筛选被扭曲。关键在于两个变量是不是<strong>都</strong>影响了筛选。</p>
+<p><strong>方向取决于规则。</strong> “A 或 B”的规则通常造出负相关，按两者之和设门槛也类似。规则换了，偏差的方向和大小也会变，不能简单背一句“筛选导致负相关”。</p>
+<p><strong>筛选会放大真实关系，不一定是凭空制造。</strong> 回到开头，现实中出错的请求确实常常返回得更快，比如参数校验失败就直接拒绝了。所以“出错的链路大多很快”可能既有真实原因，又被采样规则放大了。碰撞偏差提供的是一个必须排除的替代解释，不是现成答案。</p>
+<p><strong>因果图是假设，不是从数据里长出来的。</strong> 一个变量算碰撞点还是混杂因素，取决于你对数据怎么产生的理解。图画错了，“该控制什么”就跟着错。这个工具让推理更清楚，但不会自动保证前提正确。</p>
+<p><strong>那到底怎么查？</strong> 最直接的是拿到一份没被筛选过的样本对照，比如开头的场景里，额外保留一小部分随机采样的链路。拿不到的话，可以先弄清楚筛选概率是怎么决定的，做敏感性分析，或者找一份筛选方式不同的数据来对比。</p>
+<h2 id="回到开头"><a href="#回到开头" class="headerlink" title="回到开头"></a>回到开头</h2><p>现在再看那句“慢请求反而更稳”。</p>
+<p>“被保留”同时受出错和慢的影响，是碰撞点，保留样本里的负相关至少有一部分来自采样规则。要检查，可以拿随机采样作对照，或者把“只因出错被保留”和“只因慢被保留”分开看。同时也别忘了，两者之间可能真的存在一部分负相关。</p>
+<p>再往外想一步：有哪些数据在到达你手里之前，已经被“值得关注”这类规则筛过一遍？进入人工审核的对话、被用户点了踩的回答、进入复盘的事故，都可能属于这种情况。这里不预设它们一定有问题，只是一个可以自己去看看的方向。</p>
+<h2 id="留一道题"><a href="#留一道题" class="headerlink" title="留一道题"></a>留一道题</h2><p>某个城市的美食榜单显示：在上榜的餐厅里，位置偏僻、装修简陋的店，评分普遍更高。有人据此说：“环境差的店只能靠味道活下来，所以环境越差越好吃。”</p>
+<p>可以试着独立想一想：</p>
+<ol>
+<li>画出你认为合理的因果图，“上榜”在图里处于什么位置？</li>
+<li>如果对象换成“全市所有开业满一年的餐厅”，图要怎么改？“活下来”在这里扮演了什么角色？</li>
+<li>在什么情况下，“环境差逼出好口味”可能部分成立？需要什么数据，才能把它和碰撞偏差区分开？</li>
+<li>如果让你设计一份能回答这个问题的样本，你会怎么选店？</li>
+</ol>
+<p>没有唯一答案。比答案更重要的是说清楚：每个结论依赖哪些假设，什么证据能推翻它。</p>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><ol>
+<li>Berkson J. Limitations of the application of fourfold table analysis to hospital data. <em>Biometrics Bulletin</em>, 1946, 2(3): 47-53. PubMed：<a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/21001024/">https://pubmed.ncbi.nlm.nih.gov/21001024/</a>；重印于 <em>International Journal of Epidemiology</em>, 2014, 43(2): 511-515。未阅读原文全文，例子与结论以论文索引和引用文献的描述为准。</li>
+<li>Hernández-Díaz S, Schisterman EF, Hernán MA. The birth weight “paradox” uncovered? <em>American Journal of Epidemiology</em>, 2006, 164(11): 1115-1120. DOI: 10.1093/aje/kwj275。<a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2722961">https://pmc.ncbi.nlm.nih.gov/articles/PMC2722961</a>（依据检索到的摘要信息）。</li>
+<li>Griffith GJ, et al. Collider bias undermines our understanding of COVID-19 disease risk and severity. <em>Nature Communications</em>, 2020, 11: 5749. DOI: 10.1038/s41467-020-19478-2。<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7665028/">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7665028/</a></li>
+<li>碰撞点与因果图的通俗介绍：Judea Pearl、Dana Mackenzie，《为什么：关于因果关系的新科学》（The Book of Why，2018）。</li>
+</ol>
+<p>链路采样、表格数值和交往圈的例子为写作时构造的示例；流行病学部分引用上述论文的结论。图 1 至图 3 为作者绘制的示意图。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz">Lihq</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz/2026/12/04/collider-bias/">https://blog.lihq.xyz/2026/12/04/collider-bias/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.lihq.xyz" target="_blank">Lihq - Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%9B%A0%E6%9E%9C%E6%8E%A8%E6%96%AD/">因果推断</a><a class="post-meta__tags" href="/tags/%E7%BB%9F%E8%AE%A1/">统计</a></div><div class="post-share"><div class="social-share" data-image="https://blog-1256184194.file.myqcloud.com/img/202612/collider-bias/collider-bias-sampling.svg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%9C%8B%E7%9C%8B%E7%A2%B0%E6%92%9E%E5%81%8F%E5%B7%AE%EF%BC%9A%E5%8F%AA%E7%9C%8B%E7%95%99%E4%B8%8B%E6%9D%A5%E7%9A%84%E6%95%B0%E6%8D%AE%EF%BC%8C%E4%BC%9A%E7%9C%8B%E5%88%B0%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">看看碰撞偏差：只看留下来的数据，会看到什么</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%98%E7%94%B1"><span class="toc-number">1.1.</span> <span class="toc-text">缘由</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E7%AE%97%E4%B8%80%E4%B8%AA%E6%9C%80%E5%B0%8F%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="toc-number">1.2.</span> <span class="toc-text">先算一个最小的例子</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%99%E4%B8%AA%E7%BB%93%E6%9E%84%E6%9C%89%E5%90%8D%E5%AD%97"><span class="toc-number">1.3.</span> <span class="toc-text">这个结构有名字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%83%E6%9C%80%E6%97%A9%E5%87%BA%E7%8E%B0%E5%9C%A8%E5%8C%BB%E9%99%A2%E9%87%8C"><span class="toc-number">1.4.</span> <span class="toc-text">它最早出现在医院里</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8D%A2%E4%B8%AA%E9%A2%86%E5%9F%9F%EF%BC%8C%E5%86%8D%E7%9C%8B%E4%B8%80%E9%81%8D"><span class="toc-number">1.5.</span> <span class="toc-text">换个领域，再看一遍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%AB%E6%8A%8A%E5%AE%83%E5%BD%93%E4%B8%87%E8%83%BD%E9%92%A5%E5%8C%99"><span class="toc-number">1.6.</span> <span class="toc-text">别把它当万能钥匙</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4"><span class="toc-number">1.7.</span> <span class="toc-text">回到开头</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%95%99%E4%B8%80%E9%81%93%E9%A2%98"><span class="toc-number">1.8.</span> <span class="toc-text">留一道题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%A5%E6%BA%90"><span class="toc-number">1.9.</span> <span class="toc-text">来源</span></a></li></ol></li></ol></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By Lihq</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></span></div><div class="footer_custom_text"><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/"><img class="icp-icon" src="/img/icp.png"><span>粤ICP备19004202号</span></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: '60c6f77248061e1b2d42',
+      clientSecret: '43652c3d2a62a639e679efaf12d176a7e70a6e45',
+      repo: 'lihq1403.github.io',
+      owner: 'lihq1403',
+      admin: ['lihq1403'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || '1e716e87a15be597ec25140d137fa71b'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !true) {
+    if (true) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
