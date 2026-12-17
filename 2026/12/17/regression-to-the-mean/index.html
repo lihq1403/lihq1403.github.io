@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>均值回归：第二次去那家店，为什么总觉得没那么好吃 | Lihq - Blog</title><meta name="author" content="Lihq,lihqing1403@gmail.com"><meta name="copyright" content="Lihq"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="第一次惊艳的小店、表扬之后变差的学员、装了摄像头就少了事故的路段，背后可能是同一件事：按极端挑出来的东西，下一次会往平均靠，这和谁做了什么未必有关。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="均值回归：第二次去那家店，为什么总觉得没那么好吃">
+<meta property="og:url" content="https://blog.lihq.xyz/2026/12/17/regression-to-the-mean/index.html">
+<meta property="og:site_name" content="Lihq - Blog">
+<meta property="og:description" content="第一次惊艳的小店、表扬之后变差的学员、装了摄像头就少了事故的路段，背后可能是同一件事：按极端挑出来的东西，下一次会往平均靠，这和谁做了什么未必有关。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/20261216-沿途皆是风景-bing.jpg">
+<meta property="article:published_time" content="2026-12-17T05:56:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T05:56:40.995Z">
+<meta property="article:author" content="Lihq">
+<meta property="article:tag" content="因果推断">
+<meta property="article:tag" content="统计学">
+<meta property="article:tag" content="均值回归">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/20261216-沿途皆是风景-bing.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "均值回归：第二次去那家店，为什么总觉得没那么好吃",
+  "url": "https://blog.lihq.xyz/2026/12/17/regression-to-the-mean/",
+  "image": "https://blog-1256184194.file.myqcloud.com/img/202612/20261216-沿途皆是风景-bing.jpg",
+  "datePublished": "2026-12-17T05:56:00.000Z",
+  "dateModified": "2026-12-17T05:56:40.995Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lihq",
+      "url": "https://blog.lihq.xyz"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/images/favicon.ico"><link rel="canonical" href="https://blog.lihq.xyz/2026/12/17/regression-to-the-mean/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//hm.baidu.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f019d76492b1609705ace48062327af9";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '均值回归：第二次去那家店，为什么总觉得没那么好吃',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="Lihq - Blog" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://blog-1256184194.file.myqcloud.com/2019/12/23/a34b7b13cd5d8.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">46</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">37</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://blog-1256184194.file.myqcloud.com/img/202612/20261216-沿途皆是风景-bing.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Lihq - Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">均值回归：第二次去那家店，为什么总觉得没那么好吃</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">均值回归：第二次去那家店，为什么总觉得没那么好吃</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-17T05:56:00.000Z" title="发表于 2026-12-17 13:56:00">2026-12-17</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-17T05:56:40.995Z" title="更新于 2026-12-17 13:56:40">2026-12-17</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A4%E7%9F%A5%E6%89%A9%E5%B1%95/">认知扩展</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">5032</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>19 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="那家让你惊艳的小店"><a href="#那家让你惊艳的小店" class="headerlink" title="那家让你惊艳的小店"></a>那家让你惊艳的小店</h2><p>很多人都有过这种体验：偶然走进一家小店，第一口就觉得“这也太好吃了”，回去跟朋友夸了一圈。过两周专门带人再去，点了同样的菜，吃完心里嘀咕：好像……也就那样？</p>
+<p>常见的解释有几种：店家火了以后偷工减料，或者第一次太饿，或者期待被自己拉高了。这些都可能是真的。</p>
+<p>但还有一种解释，不需要店家做错任何事，也不需要你的心理有什么变化。先想一个问题：<strong>你为什么会“专门再去”这一家？</strong></p>
+<p>因为它第一次表现得特别好。你吃过的店很多，第一次一般般的，你不会想着专程回去，它们也就没有机会让你“失望”。能让你失望的，恰恰是那些第一次惊艳的店。</p>
+<p>而一顿饭好不好吃，除了店的真实水平，还掺着很多这一次的偶然：今天是不是主厨掌勺、那锅汤刚好熬到火候、你坐的位置凉不凉、点到的是不是招牌。第一次惊艳，很可能是真实水平不错，<strong>再加上</strong>那天的偶然都站在了它这一边。第二次再去，真实水平还在，偶然却不会专门再帮它一次。</p>
+<p>这个现象有个名字，叫<strong>均值回归</strong>（regression to the mean）：一个因为“特别高”或“特别低”而被挑出来的东西，下一次测量时，平均来看会往整体的平均水平靠近一些。</p>
+<p>要说明一点：这个例子和下面的机制对得上的地方，是“按极端挑选 + 偶然成分不会重复”。对不上的地方也有，店家真的可能变差，你的期待也真的会抬高，这些是另外的原因，它们和均值回归可以同时存在。均值回归的麻烦正在这里：它常常和真实的变化搅在一起，让人分不清下降到底来自哪里。</p>
+<h2 id="一次分数，两样东西"><a href="#一次分数，两样东西" class="headerlink" title="一次分数，两样东西"></a>一次分数，两样东西</h2><p>把小店换成考试，会更好算一些。</p>
+<p>假设一次考试成绩可以粗略拆成两部分：</p>
+<ul>
+<li><strong>实力</strong>：这个人真实的水平，换一天考也基本不变；</li>
+<li><strong>运气</strong>：这一次的偶然，比如刚好复习到的题、当天状态、蒙对的选择题。它这次偏正，下次可能偏负，和上次没有关系。</li>
+</ul>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/regression-to-the-mean/luck-split-sketch.svg" alt="构造的例子：一名学生实力 80 分，第一次运气加 10 分考 90，第二次运气减 2 分考 78"></p>
+<p><em>图 1：同一个人的两次分数。蓝色是实力，黄色和红色是这一次的运气。数字是构造的。</em></p>
+<p>现在班主任要表扬第一次考了 90 分以上的同学。这群人里会是什么样的人？</p>
+<p>想一想就会发现，能考到 90 分以上，要么实力本来就很强，要么实力不错、这次运气也偏好。真正实力 90 多分还碰上坏运气的人，可能掉到了 85，没被挑进来；实力 80 分碰上好运气的人，却挤了进来。所以<strong>被挑出来的这群人，平均运气是偏正的</strong>。</p>
+<p>到第二次考试，实力跟着他们走，运气重新抽签，平均回到零附近。于是这群人的平均分会掉，但大多掉不回全班平均，因为他们的实力确实比平均高。</p>
+<p>这就是均值回归的全部机制。它不需要任何人变差，只需要两个条件：</p>
+<ol>
+<li>测量结果里混着不会重复的偶然成分；</li>
+<li>你是<strong>按某一次的极端结果</strong>挑出这群人的。</li>
+</ol>
+<h2 id="让一千个人考两次"><a href="#让一千个人考两次" class="headerlink" title="让一千个人考两次"></a>让一千个人考两次</h2><p>光讲道理不够直观，我们来做一个模拟（数据是构造的）。</p>
+<p>一千名学生，实力服从平均 70 分的正态分布，每次考试的运气是另一个独立的随机数，波动幅度和实力差不多大。每个人考两次，实力不变，运气各抽一次。</p>
+<p>结果是这样的：</p>
+<table>
+<thead>
+<tr>
+<th>按第一次成绩挑出的组</th>
+<th>第一次平均</th>
+<th>第二次平均</th>
+<th>这组人的平均实力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前 10%</td>
+<td>89.3</td>
+<td>79.9</td>
+<td>79.8</td>
+</tr>
+<tr>
+<td>后 10%</td>
+<td>50.2</td>
+<td>60.6</td>
+<td>60.7</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>70.2</td>
+<td>70.2</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/regression-to-the-mean/two-exams-scatter-sketch.svg" alt="构造的模拟：1000 名学生考两次的散点图，两头的人第二次都往中间靠"></p>
+<p><em>图 2：横轴是第一次成绩，纵轴是第二次。红色虚线代表“两次完全一样”，蓝线是实际的平均趋势，它比红线平缓。</em></p>
+<p>看图 2 里那条蓝线，它比红色虚线更平。第一次考得越靠右，第二次平均也越高，但高得没那么多；左边同理。两头的人都朝中间收了回来。</p>
+<p>还有一个细节值得注意：前 10% 第二次的平均分（79.9）几乎正好等于他们的平均实力（79.8）。也就是说，第二次考试剥掉了第一次被挑选进来的那部分运气，露出了实力本来的样子。前 10% 的一百个人里，第二次还留在前 10% 的只有 34 个。</p>
+<p>用统计的话说，回归多少，取决于两次成绩的<strong>相关系数</strong> r（白话说，就是第一次成绩能在多大程度上预测第二次，1 是完全能，0 是完全不能）。这个模拟里 r 大约是 0.52。一个比较好记的近似是：</p>
+<blockquote>
+<p>预计第二次偏离平均的幅度 ≈ r × 第一次偏离平均的幅度</p>
+</blockquote>
+<p>前 10% 第一次比平均高 19.1 分，乘以 0.52 大约是 9.9，于是第二次预计在 80 分左右，和模拟结果对得上。r 越接近 1，回得越少；r 越接近 0，几乎完全回到平均。考试这种实力占一半的测量，回归就很明显；而身高这种几乎没有“偶然”的测量，今天量和明天量差不了多少，也就几乎看不到回归。</p>
+<h2 id="教官说：骂比夸管用"><a href="#教官说：骂比夸管用" class="headerlink" title="教官说：骂比夸管用"></a>教官说：骂比夸管用</h2><p>这个现象最出名的故事，来自心理学家丹尼尔·卡尼曼。</p>
+<p>1960 年代，他给以色列空军的飞行教官讲课，说心理学研究表明奖励比惩罚更能促进学习。一位资深教官反驳：他的经验恰恰相反。学员某次动作做得特别漂亮，他当众表扬，下一次往往就做差了；学员做得特别糟，他大声训斥，下一次通常会好一些。所以别跟他说夸奖有用。</p>
+<p>教官观察到的现象是真的。问题在于解释。</p>
+<p>他什么时候表扬？在学员<strong>表现特别好</strong>的时候。什么时候训斥？在<strong>表现特别差</strong>的时候。这正是“按极端挑选”。就算他什么都不说，表现特别好的下一次平均也会差一点，特别差的下一次平均也会好一点。表扬和训斥只是恰好站在了回归发生之前。</p>
+<p>卡尼曼后来回忆，他当场在地上画了个目标，让教官们背对着目标各扔两枚硬币，结果第一次扔得最好的人，第二次大多变差了；第一次扔得最差的，第二次大多变好了。没有人被夸，也没有人被骂。</p>
+<p>这个故事的后劲在于：<strong>它会系统性地让人相信惩罚有效、奖励有害</strong>。在任何“出了好结果就奖励、出了坏结果就惩罚”的环境里，管理者都会不断收到这种虚假的反馈。老师、教练、父母、经理都在这样的环境里。</p>
+<p>这不是说训斥真的无效、表扬一定有效，那是另一个需要单独研究的问题。这里只能说：仅凭“训了之后变好了”这一观察，什么也证明不了。</p>
+<h2 id="倒过来看，也一样"><a href="#倒过来看，也一样" class="headerlink" title="倒过来看，也一样"></a>倒过来看，也一样</h2><p>如果你直觉上觉得“有一种力量在把极端的人往中间拉”，下面这个检验会很有用。</p>
+<p>还是那组模拟数据，这次反过来，<strong>按第二次成绩</strong>挑出前 10%，再回头看他们的第一次成绩。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/regression-to-the-mean/both-directions-sketch.svg" alt="同一组模拟数据：按第一次挑前 10% 时第二次往中间靠，按第二次挑前 10% 时第一次也往中间靠"></p>
+<p><em>图 3：挑人的依据换成第二次，回归的方向也跟着倒过来。</em></p>
+<p>结果：他们第二次平均 90.1，第一次平均只有 80.5。时间是往前走的，可“回归”却朝着过去发生了。</p>
+<p>如果真有一种把人往中间拉的力，它不会在时间倒流时也往中间拉。这说明回归不是发生在人身上的变化，而是<strong>挑选方式留下的痕迹</strong>：你用哪一次的极端来挑人，另一次就会显得更靠近平均。</p>
+<p>还有一个常见误解也可以一起破掉：既然两头都往中间靠，那所有人是不是越来越接近，成绩差距越来越小？看表格最后一行和散点图：第二次成绩的整体分布和第一次几乎一样宽（模拟中两次的标准差分别是 11.2 和 11.3）。原来的尖子回落了，但又有一批新人凭好运气冲到了顶上。个体在动，整体分布不变。</p>
+<p>这个“倒过来看”的结论，最早就出现在均值回归被发现的地方。</p>
+<h2 id="一本讲“平庸必胜”的书"><a href="#一本讲“平庸必胜”的书" class="headerlink" title="一本讲“平庸必胜”的书"></a>一本讲“平庸必胜”的书</h2><p>1870 到 1880 年代，英国学者弗朗西斯·高尔顿研究遗传。他先用香豌豆做实验，按种子大小分组播种，发现大种子长出的后代种子偏大，但没有亲代那么大；小种子的后代偏小，也没那么小。他起初管这叫“返祖”（reversion）。</p>
+<p>后来他收集了一批家庭的父母和成年子女的身高，在 1886 年的论文《遗传身高中向平庸的回归》中报告：子女身高偏离平均的幅度，大约只有父母偏离幅度的三分之二。统计学里的“回归”（regression）一词就是从这里来的，今天说的“回归分析”也继承了这个名字。</p>
+<p>高尔顿也注意到了“倒过来”的那一面：从高个子的子女往回看，他们的父母同样没有那么高。所以身高并没有一代代变得越来越平均，人类身高的分布也没有收窄。</p>
+<p>但这个陷阱并没有因为高尔顿看清楚了就消失。</p>
+<p>1933 年，美国西北大学的经济学家霍勒斯·塞克里斯特出版了一本厚书，书名就叫《商业中平庸的胜利》。他把大量企业按某一年的利润率分组，追踪后续若干年，发现最初表现最好的一组利润率逐年下降，最差的一组逐年上升，两头都往中间靠。他由此得出结论：竞争正在把商业推向平庸。</p>
+<p>这本书当时得到了不少好评。统计学家哈罗德·霍特林在《美国统计学会会刊》上写书评，指出这种“趋同”是分组方法造成的统计错觉：如果按最后一年的表现分组再往回追踪，同样会看到两头在“发散”。塞克里斯特写信回应，霍特林又回了一封信，大意是这本书的核心结论如果理解正确，其实是平凡无奇的。</p>
+<p>一大本书的数据工作，绕了一大圈，测出来的是自己挑选数据的方式。后来的统计教材常把这当作“回归谬误”的经典案例。</p>
+<h2 id="测速摄像头救了多少人"><a href="#测速摄像头救了多少人" class="headerlink" title="测速摄像头救了多少人"></a>测速摄像头救了多少人</h2><p>到这里，你也许会问：那均值回归到底有什么实际麻烦？知道它存在不就行了吗？</p>
+<p>麻烦在于，<strong>很多真正想做好事的决策，天然就是“按极端挑选”的</strong>。</p>
+<ul>
+<li>交通部门往哪里装测速摄像头？往去年事故特别多的路段装。</li>
+<li>病人什么时候去看医生、去试新疗法？往往是症状最难受的时候。</li>
+<li>公司派顾问去整顿哪家门店？业绩最差的那家。</li>
+</ul>
+<p>这些选择本身都合理。但只要是因为“最近特别糟”被选中，之后的改善里就混着一部分本来就会发生的回归。如果只比较“装之前”和“装之后”，就会把回归的那部分也算成摄像头的功劳。</p>
+<p>英国的测速摄像头就是一个真实的争议案例。英国 RAC 基金会 2010 年发布了交通工程学者理查德·奥尔索普的分析，涉及 9 个地区的 551 个固定测速摄像头。报告特别指出，很多摄像头恰恰装在之前一段时间伤亡数异常高的地方，所以之后的下降有一部分无论装不装都会发生，必须先扣除。2013 年的修订分析估计，回归通常能解释选点依据年份基础上约 25% 的死亡与重伤下降；扣除之后，摄像头本身仍有明显效果，据公开的总结，附近的致死和重伤碰撞下降了四分之一多一点。</p>
+<p>也就是说，摄像头确实有用，但有用的程度要比“前后一比”看起来小。</p>
+<p>怎么把两部分分开？最直接的办法是找一组<strong>同样因为事故多而被挑出来、但没有装摄像头</strong>的路段做对照。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/regression-to-the-mean/control-group-sketch.svg" alt="示意数字：装摄像头的路段从 10 起降到 5 起，同样挑出但没装的路段从 10 起降到 7 起"></p>
+<p><em>图 4：两组路段的入选理由相同。没装的那组也降了，这部分是回归；两组下降之差才更接近摄像头的效果。数字是示意的。</em></p>
+<p>医学里的随机对照试验，很大一部分作用也在这里。一群因为血压特别高而入组的病人，下次复查时平均血压本来就会低一些，即使给的是安慰剂。只有让对照组同样经历“入组、复查”，才能看清药物本身做了什么。流行病学的教学文章里，常用的另外几招还有：入组时多测几次取平均，用不是挑选依据的那次测量作为基线，或者根据测量的可靠程度估算预期的回归量再扣掉。</p>
+<h2 id="什么时候不用担心它"><a href="#什么时候不用担心它" class="headerlink" title="什么时候不用担心它"></a>什么时候不用担心它</h2><p>均值回归很容易被用过头，最后变成“所有变化都是回归”。所以也要说说它的边界。</p>
+<p><strong>没有挑选，就没有这种回归。</strong> 随机抽一群人，平均来看第二次和第一次一样。只有当你按某次结果的高低来选人、选门店、选路段时，才需要提防它。</p>
+<p><strong>偶然成分越小，回归越小。</strong> 身高、跑一百米的成绩这类比较稳定的测量，回归就弱；一顿饭的口味、一次考试、一个季度的利润、一天的报警数，偶然成分大，回归就强。</p>
+<p><strong>回到的是“哪个平均”，要看清楚。</strong> 一个从强校里挑出来的尖子，回落时朝向的是强校学生的平均水平，不是全国平均。回归的目标是你挑选时所在的那个群体。</p>
+<p><strong>真实的变化依然存在。</strong> 回归只说明“前后对比不能直接当作效果”，不说明效果不存在。摄像头确实降低了事故，店家也可能真的变差了。均值回归是一个需要扣除的基线，而不是一个可以把一切都解释掉的万能理由。</p>
+<p><strong>金融里的“均值回归”是另一件事。</strong> 投资圈常说某个价格或指标会“均值回归”，那是在断言价格本身有回到某个长期水平的动态趋势，它是一个关于市场的假设，可能成立也可能不成立。本文讲的是一种挑选造成的统计现象，不需要任何动态假设。两者名字相同，不能互相作证。</p>
+<p>最后，把它放到一个可能更熟悉的场景里想一想：</p>
+<blockquote>
+<p>一个技术团队把上个月报警次数最多的三个服务挑出来做专项治理，加了缓存、调了限流、修了几个慢查询。下个月，这三个服务的报警次数下降了 40%。团队准备在周会上汇报“治理效果显著”。</p>
+</blockquote>
+<p>这 40% 里有多少是治理的功劳？如果让你在汇报前补一组数据，你会找什么样的服务做对照？要是这三个服务上个月报警多，是因为一次偶然的上游故障，结论会怎么变？反过来，如果它们已经连续半年都是报警最多的，回归的担心又该减弱多少？</p>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><ul>
+<li>Francis Galton (1886). Regression towards Mediocrity in Hereditary Stature. <em>The Journal of the Anthropological Institute of Great Britain and Ireland</em>, 15, 246–263. 全文扫描见 <a target="_blank" rel="noopener" href="https://zenodo.org/record/1449548">Zenodo</a>；“约三分之二”的回归比例据原文及多份二手介绍核对。</li>
+<li>Francis Galton (1877). Typical Laws of Heredity. 皇家研究院讲座，同年连载于 <em>Nature</em>。香豌豆实验及 reversion 一词，参考 <a target="_blank" rel="noopener" href="https://galton.org/cgi-bin/searchImages/search/essays/pages/galton-1877-roy-soc-typical-laws-heredity_5.htm">galton.org 收录的讲座页面</a> 与 <a target="_blank" rel="noopener" href="https://mathshistory.st-andrews.ac.uk/Biographies/Galton.html">MacTutor 的高尔顿传记</a>，未逐页通读原文。</li>
+<li>Amos Tversky &amp; Daniel Kahneman (1974). Judgment under Uncertainty: Heuristics and Biases. <em>Science</em>, 185(4157), 1124–1131. 文中提到飞行训练中表扬与训斥的例子。卡尼曼在《思考，快与慢》（2011）第 17 章中有更完整的回忆，包括扔硬币的演示。本文据二手引述整理，未读到论文全文。</li>
+<li>Harold Hotelling (1933). Review of <em>The Triumph of Mediocrity in Business</em> by Horace Secrist. <em>Journal of the American Statistical Association</em>, 28(184), 463–465；以及 1934 年的回信，同刊 29(186), 198–199。本文据 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Horace_Secrist">维基百科 Horace Secrist 条目</a> 等二手材料整理，未读到书评原文。</li>
+<li>Adrian G. Barnett, Jolieke C. van der Pols &amp; Annette J. Dobson (2005). Regression to the mean: what it is and how to deal with it. <em>International Journal of Epidemiology</em>, 34(1), 215–220. <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/15333621/">PubMed</a>。设计与分析阶段的应对方法参考此文摘要及介绍。</li>
+<li>Richard Allsop (2010). <em>The Effectiveness of Speed Cameras: A review of evidence</em>. RAC Foundation. <a target="_blank" rel="noopener" href="https://www.racfoundation.org/wp-content/uploads/efficacy_of_speed_cameras_allsop_181110.pdf">PDF</a>；2013 年修订情况及“下降四分之一多一点”的总结，参考 RAC 基金会的 <a target="_blank" rel="noopener" href="https://www.racfoundation.org/?p=1261">新闻稿</a> 与 <a target="_blank" rel="noopener" href="https://fullfact.org/health/are-speed-cameras-causing-more-fatal-accidents/">Full Fact 的核查</a>。具体数字以报告原文为准，本文未逐页核对。</li>
+</ul>
+<p>小店、考试与报警的例子，以及一千名学生的模拟数据，都是为说明机制构造的，不对应真实的人或系统。图 1 至图 4 为作者绘制的示意图。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz">Lihq</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz/2026/12/17/regression-to-the-mean/">https://blog.lihq.xyz/2026/12/17/regression-to-the-mean/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.lihq.xyz" target="_blank">Lihq - Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%9B%A0%E6%9E%9C%E6%8E%A8%E6%96%AD/">因果推断</a><a class="post-meta__tags" href="/tags/%E7%BB%9F%E8%AE%A1%E5%AD%A6/">统计学</a><a class="post-meta__tags" href="/tags/%E5%9D%87%E5%80%BC%E5%9B%9E%E5%BD%92/">均值回归</a></div><div class="post-share"><div class="social-share" data-image="https://blog-1256184194.file.myqcloud.com/img/202612/20261216-沿途皆是风景-bing.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%82%A3%E5%AE%B6%E8%AE%A9%E4%BD%A0%E6%83%8A%E8%89%B3%E7%9A%84%E5%B0%8F%E5%BA%97"><span class="toc-number">1.</span> <span class="toc-text">那家让你惊艳的小店</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E6%AC%A1%E5%88%86%E6%95%B0%EF%BC%8C%E4%B8%A4%E6%A0%B7%E4%B8%9C%E8%A5%BF"><span class="toc-number">2.</span> <span class="toc-text">一次分数，两样东西</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%A9%E4%B8%80%E5%8D%83%E4%B8%AA%E4%BA%BA%E8%80%83%E4%B8%A4%E6%AC%A1"><span class="toc-number">3.</span> <span class="toc-text">让一千个人考两次</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%99%E5%AE%98%E8%AF%B4%EF%BC%9A%E9%AA%82%E6%AF%94%E5%A4%B8%E7%AE%A1%E7%94%A8"><span class="toc-number">4.</span> <span class="toc-text">教官说：骂比夸管用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%80%92%E8%BF%87%E6%9D%A5%E7%9C%8B%EF%BC%8C%E4%B9%9F%E4%B8%80%E6%A0%B7"><span class="toc-number">5.</span> <span class="toc-text">倒过来看，也一样</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E6%9C%AC%E8%AE%B2%E2%80%9C%E5%B9%B3%E5%BA%B8%E5%BF%85%E8%83%9C%E2%80%9D%E7%9A%84%E4%B9%A6"><span class="toc-number">6.</span> <span class="toc-text">一本讲“平庸必胜”的书</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%8B%E9%80%9F%E6%91%84%E5%83%8F%E5%A4%B4%E6%95%91%E4%BA%86%E5%A4%9A%E5%B0%91%E4%BA%BA"><span class="toc-number">7.</span> <span class="toc-text">测速摄像头救了多少人</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%B8%8D%E7%94%A8%E6%8B%85%E5%BF%83%E5%AE%83"><span class="toc-number">8.</span> <span class="toc-text">什么时候不用担心它</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%A5%E6%BA%90"><span class="toc-number">9.</span> <span class="toc-text">来源</span></a></li></ol></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By Lihq</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></span></div><div class="footer_custom_text"><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/"><img class="icp-icon" src="/img/icp.png"><span>粤ICP备19004202号</span></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: '60c6f77248061e1b2d42',
+      clientSecret: '43652c3d2a62a639e679efaf12d176a7e70a6e45',
+      repo: 'lihq1403.github.io',
+      owner: 'lihq1403',
+      admin: ['lihq1403'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || 'ea0fc79f268b032b2b2ac9d3cfd00643'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !true) {
+    if (true) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
