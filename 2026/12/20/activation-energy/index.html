@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>活化能：纸明明能烧，为什么不会自己烧起来 | Lihq - Blog</title><meta name="author" content="Lihq,lihqing1403@gmail.com"><meta name="copyright" content="Lihq"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="纸和氧气的反应明明会放热，却能在空气里放上几百年；钻石按理该变成石墨，却恒久远。能不能反应和多快反应是两回事，中间那道门槛决定了火柴、冰箱和酶的故事。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="活化能：纸明明能烧，为什么不会自己烧起来">
+<meta property="og:url" content="https://blog.lihq.xyz/2026/12/20/activation-energy/index.html">
+<meta property="og:site_name" content="Lihq - Blog">
+<meta property="og:description" content="纸和氧气的反应明明会放热，却能在空气里放上几百年；钻石按理该变成石墨，却恒久远。能不能反应和多快反应是两回事，中间那道门槛决定了火柴、冰箱和酶的故事。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/20261219-温暖极夜-bing.jpg">
+<meta property="article:published_time" content="2026-12-20T05:12:00.000Z">
+<meta property="article:modified_time" content="2026-12-20T05:08:59.976Z">
+<meta property="article:author" content="Lihq">
+<meta property="article:tag" content="化学">
+<meta property="article:tag" content="化学反应速率">
+<meta property="article:tag" content="催化">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/20261219-温暖极夜-bing.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "活化能：纸明明能烧，为什么不会自己烧起来",
+  "url": "https://blog.lihq.xyz/2026/12/20/activation-energy/",
+  "image": "https://blog-1256184194.file.myqcloud.com/img/202612/20261219-温暖极夜-bing.jpg",
+  "datePublished": "2026-12-20T05:12:00.000Z",
+  "dateModified": "2026-12-20T05:08:59.976Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lihq",
+      "url": "https://blog.lihq.xyz"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/images/favicon.ico"><link rel="canonical" href="https://blog.lihq.xyz/2026/12/20/activation-energy/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//hm.baidu.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f019d76492b1609705ace48062327af9";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '活化能：纸明明能烧，为什么不会自己烧起来',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="Lihq - Blog" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://blog-1256184194.file.myqcloud.com/2019/12/23/a34b7b13cd5d8.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">48</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">43</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://blog-1256184194.file.myqcloud.com/img/202612/20261219-温暖极夜-bing.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Lihq - Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">活化能：纸明明能烧，为什么不会自己烧起来</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">活化能：纸明明能烧，为什么不会自己烧起来</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-20T05:12:00.000Z" title="发表于 2026-12-20 13:12:00">2026-12-20</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-20T05:08:59.976Z" title="更新于 2026-12-20 13:08:59">2026-12-20</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A4%E7%9F%A5%E6%89%A9%E5%B1%95/">认知扩展</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">4412</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>17 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="桌上那张纸，在“等”什么"><a href="#桌上那张纸，在“等”什么" class="headerlink" title="桌上那张纸，在“等”什么"></a>桌上那张纸，在“等”什么</h2><p>先看一样再普通不过的东西：桌上的一张纸。</p>
+<p>纸主要是纤维素，空气里有两成左右是氧气。按化学的账本算，纤维素和氧气变成二氧化碳和水，是一笔“往下走”的买卖：生成物比原料能量更低，反应会放出大量热。烧纸时那团火，就是这笔差价在往外放。</p>
+<p>问题来了。既然往下走，为什么这张纸在空气里放上几十年、几百年，图书馆里的古籍放得更久，它都没有自己“滑”下去，变成一小撮灰和一缕烟？</p>
+<p>更有意思的是，你只要拿火柴碰它一下，它就一路烧完，根本停不下来。</p>
+<p>一边是几百年纹丝不动，一边是一点就着、一着到底。同一张纸，同一个反应，差别只在“有没有人先碰它一下”。这一下到底提供了什么？</p>
+<h2 id="推行李箱过门槛"><a href="#推行李箱过门槛" class="headerlink" title="推行李箱过门槛"></a>推行李箱过门槛</h2><p>先离开化学，看一个拖过行李箱的人都熟悉的场面。</p>
+<p>你拖着箱子走出家门，门外就是一段下坡。箱子到了坡上，松手它自己就会滚下去。可它现在停在门里，门口有一道几厘米高的门槛。</p>
+<p>箱子“想不想”下坡？从高度上看，坡底比门里低，下去是顺的。但它就是不动，因为在“门里”和“坡底”之间，隔着一个要先往上抬的小坎。你得先用力把它提过门槛，过了那个最高点，后面的路它自己走。</p>
+<p>化学反应里，这道门槛就叫<strong>活化能</strong>：原料要变成生成物，中途必须先经过一个能量更高的“别扭状态”，从起点爬到这个最高点所需要的那份能量，就是活化能。纸和氧气就是门里的箱子。下坡是真的，门槛也是真的。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/activation-energy/energy-hill-sketch.svg" alt="一条起伏的能量曲线：左边是纸和氧气，中间隆起一座山，右边是更低的二氧化碳和水。红色箭头标出从起点到山顶的高度为活化能，蓝色箭头标出起点到终点的落差为放出的能量"></p>
+<p><em>图 1：起点到终点是往下走的，但中间要先翻过一座山。山有多高，决定能不能、多快地走到对面；落差有多大，决定走过去能放出多少热。两者是两回事。</em></p>
+<p>不过这个类比有一处对不上，得先说清楚：行李箱有人推，分子没有。</p>
+<p>没有谁会去一个个“抬”分子。分子一直在乱撞，每次碰撞带的能量有大有小，大多数碰撞软绵绵的，偶尔有那么一次特别猛，刚好够翻过门槛。所以更贴切的画面不是“一个人推一个箱子”，而是“一大群人挤在门里，互相推搡，偶尔有谁被撞得一个趔趄，正好跌过了门槛”。</p>
+<p>反应快不快，看的就是：这群人里，每秒钟有多少个能被撞过去。</p>
+<h2 id="能不能，和多快，是两张表"><a href="#能不能，和多快，是两张表" class="headerlink" title="能不能，和多快，是两张表"></a>能不能，和多快，是两张表</h2><p>到这里可以把一件常被混在一起的事拆开了。</p>
+<p>一个反应，其实要问两个问题：</p>
+<ul>
+<li><strong>能不能往下走？</strong> 终点比起点低吗？这一张表叫热力学，只比较起点和终点。</li>
+<li><strong>多快走到？</strong> 中间的山有多高？这一张表叫动力学，只关心路上。</li>
+</ul>
+<p>两张表可以给出完全相反的印象。</p>
+<p>最经典的例子是钻石。在常温常压下，碳最稳定的样子其实是石墨，不是钻石。钻石变石墨，按热力学是往下走的，每摩尔大约放出 2.9 千焦的能量。也就是说，从“能不能”的角度看，钻石确实在“想”变成铅笔芯。</p>
+<p>可是从“多快”的角度看，这道门槛高得离谱：碳原子要先挣脱钻石里结实的四面连接，再重新排成石墨的层状结构。在人体温度下，这个过程慢到一辈子都察觉不到。广告词“钻石恒久远”，在热力学上是错的，在动力学上是对的。</p>
+<p>化学家给这种状态起了个名字：<strong>亚稳态</strong>，意思是“不是最低处，但被一道坎拦着，暂时下不去”。门里的行李箱、桌上的纸、手上的钻石，都是亚稳态。</p>
+<p>这里可以停一下想想：你身边还有哪些东西，按理说“应该”变成别的样子，却稳稳地保持现状？它们是真的稳定，还是被门槛拦着？</p>
+<h2 id="火柴那一下做了什么"><a href="#火柴那一下做了什么" class="headerlink" title="火柴那一下做了什么"></a>火柴那一下做了什么</h2><p>回到开头的纸。火柴凑上去，到底提供了什么？</p>
+<p>答案是：它让一小块地方瞬间变得很热。热，对分子来说就是乱撞得更猛。那一小块纸里，能翻过门槛的分子一下子多了很多，反应开始了。</p>
+<p>关键在下一步。这个反应本身是放热的，翻过去的分子在“下坡”时放出的热，又让旁边的纸变得更热，旁边的分子也开始大批翻门槛。于是火焰自己往前推进，不再需要火柴。</p>
+<p>这也是安全火柴的设计巧思。火柴头里主要是氯酸钾这类能释放氧的物质，火柴盒侧面的擦皮上涂着红磷和玻璃粉。划的那一下，摩擦生热先让一点点红磷变成更容易起火的形态并燃起来，这个小火苗再把火柴头加热到足以分解、放出氧气，引燃整个火柴头。每一步都是“用上一步放出的热，去翻下一步的门槛”。</p>
+<p>火柴头和擦皮分开放，就是故意把门槛留在那里：单独的火柴头在口袋里蹭来蹭去，翻不过去；只有在擦皮上划，才凑齐条件。</p>
+<p>把门槛用好，比把门槛消灭更重要。这一点后面还会再见到。</p>
+<h2 id="温度高十度，快多少"><a href="#温度高十度，快多少" class="headerlink" title="温度高十度，快多少"></a>温度高十度，快多少</h2><p>既然反应快慢取决于“有多少分子被撞得过门槛”，那温度升高一点，会快多少？</p>
+<p>直觉上可能以为是按比例来的：温度高一点，快一点。实际情况要剧烈得多。</p>
+<p>先看那一群人。大多数人只是轻轻推搡，能把人撞过门槛的猛撞落在分布最右边那条细长的“尾巴”里。升温，整个分布往右挪一点点，但那条尾巴的面积会成倍地变大。门槛越高，越是只有尾巴尖上的那一小撮能过去，尾巴尖对挪动也就越敏感。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/activation-energy/energy-tail-sketch.svg" alt="两条分子能量分布曲线，蓝色为较低温度，红色为较高温度。一条竖线标出门槛，门槛右侧的尾巴在低温时是一小块灰蓝色，升温后多出来的部分涂成黄色，明显更大"></p>
+<p><em>图 2：示意图。升温只让整团分布往右挪了一点，但门槛右边的尾巴（能翻过去的那部分）增加得多得多。曲线形状仅表示趋势，没有按真实刻度绘制。</em></p>
+<p>1889 年，瑞典化学家阿伦尼乌斯在研究酸催化蔗糖分解的速度时，把这种关系写成了一个式子：反应速度大致和 e 的“负的活化能除以温度”次方成正比（准确地说是活化能除以气体常数和绝对温度的乘积）。式子本身不需要记，重要的是它的形状：温度在指数里，门槛高度也在指数里。这在他之前已经有人从实验中看到，阿伦尼乌斯在论文里转述过范特霍夫的观察：在通常温度下，温度每升高一度，反应速度会提高百分之十到十五。</p>
+<p>指数关系的威力，算一下就清楚了。下面的数字是我按阿伦尼乌斯式自己算的，假设活化能为每摩尔 50 千焦，这是常见反应里一个中等的数值：</p>
+<table>
+<thead>
+<tr>
+<th>温度变化</th>
+<th>速度变成原来的</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>25 度升到 35 度</td>
+<td>约 1.9 倍</td>
+</tr>
+<tr>
+<td>25 度降到 4 度（冰箱冷藏）</td>
+<td>约 1/4.6</td>
+</tr>
+</tbody></table>
+<p>你可能听说过“温度每高十度，反应速度翻一倍”的说法。它其实就是这个中等门槛下的近似。换一个门槛，倍数就变了：活化能是 20 千焦时，同样升温十度只快约 1.3 倍；活化能是 100 千焦时，会快约 3.7 倍。所以这条经验只是一个粗略的口诀，不是定律。</p>
+<p>冰箱能让剩菜多放几天，靠的正是这条尾巴：降温二十来度，让各种变质反应、细菌体内的反应都慢了好几倍。</p>
+<p>这里有个容易被忽略的推论。既然门槛越高，对温度越敏感，那么在一个系统里，几个不同的反应同时进行，升温时并不会“一起变快”，而是门槛高的那个快得更多。做菜的人大概有体会：火候一变，不只是熟得快慢变了，味道也变了，因为几条反应的相对速度变了。</p>
+<h2 id="不翻山，挖一条隧道"><a href="#不翻山，挖一条隧道" class="headerlink" title="不翻山，挖一条隧道"></a>不翻山，挖一条隧道</h2><p>如果门槛太高，又不能随便升温，还有一条路：换一条路走。</p>
+<p>这就是<strong>催化剂</strong>做的事。它不改变起点，也不改变终点，只是给分子提供了一条更矮的山路，比如先跟催化剂结合成一个中间状态，再分开，每一步的坎都比原来那一整座山低。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/activation-energy/catalyst-path-sketch.svg" alt="两条从同一起点到同一终点的能量路径：黑色实线翻过一座高山，蓝色虚线是催化剂提供的路径，有两个矮得多的小坡。旁边写着酶把一个反应的半衰期从约 7800 万年缩短到约 18 毫秒"></p>
+<p><em>图 3：示意图。催化剂改变的是路上的山，起点和终点的高度不变，所以它不改变反应最终能走到哪里，只改变走到那里要多久。</em></p>
+<p>因为起点和终点不变，催化剂有一个经常被忽略的性质：它不能让一个“往上走”的反应自己发生，也不会改变一个可逆反应最后停在哪儿。它同样会加快反方向的反应，只是让双方更快地到达那个本来就会到达的平衡。</p>
+<p>生物体里的催化剂叫酶，它们能把门槛降到什么程度，数字相当吓人。1995 年，美国北卡罗来纳大学的 Radzicka 和 Wolfenden 在《科学》上测了一个参与合成核酸原料的反应。他们在石英管里高温加热，再外推到室温，估计这个反应在没有酶的中性水溶液里，半衰期大约是 7800 万年，也就是说放一堆原料，从恐龙灭绝（约 6600 万年前）一直等到今天，都还没反应掉一半。而对应的酶（乳清苷酸脱羧酶）在活性位点上，半衰期大约只有 18 毫秒。速度提高了大约 10 的 17 次方倍。</p>
+<p>按阿伦尼乌斯式粗略倒推（这是我的换算，忽略了很多细节），10 的 17 次方倍的加速，大致相当于在室温下把门槛削低了每摩尔 97 千焦左右，差不多是上面表格里那个“中等门槛”的两倍。</p>
+<h2 id="我们自己就是一张没烧起来的纸"><a href="#我们自己就是一张没烧起来的纸" class="headerlink" title="我们自己就是一张没烧起来的纸"></a>我们自己就是一张没烧起来的纸</h2><p>现在可以回头看一件平时不会去想的事：人体本身就是亚稳态。</p>
+<p>我们身体里的糖、脂肪、蛋白质，和纸一样，跟氧气放在一起是“往下走”的。按热力学，我们随时都“应该”燃烧。我们没有燃烧，是因为门槛够高；我们能活着，又是因为细胞用酶在需要的地方、需要的时候，把门槛一级一级地降低，让这笔能量分成许多小步慢慢释放，而不是一把火放光。</p>
+<p>换个角度看，活化能不是化学反应的缺点，而是一切能保存下来的东西的前提。没有门槛，纸早就成了灰，钻石早就成了石墨，存在细胞里的能量也存不住。生命做的事情不是消灭门槛，而是精确地控制在哪里开一扇门。</p>
+<p>这一点和火柴的设计是同一个思路：先保留门槛，再在想要的那一刻、那一处把它打开。</p>
+<h2 id="借用这个词时，哪里对得上"><a href="#借用这个词时，哪里对得上" class="headerlink" title="借用这个词时，哪里对得上"></a>借用这个词时，哪里对得上</h2><p>“活化能”这个词这些年常被借到自我管理里：做一件事之前，先要克服的那点启动阻力，比如起床去跑步要先换衣服、找鞋、出门。把跑鞋放在床边，就是“降低活化能”。</p>
+<p>这个借用有对得上的地方，也有对不上的地方，值得分开看。</p>
+<p>对得上的是：目标好不好（终点低不低）和开不开始（门槛高不高）确实是两件事。一件明知有好处的事迟迟不动，不一定是它的价值不够，可能只是门槛那一下太高；这时候去反复论证“跑步有多好”，相当于去挖深坡底，对翻门槛没多大帮助，把鞋放到床边才是在动门槛。</p>
+<p>对不上的是：化学里的门槛由分子结构决定，对所有分子一视同仁；人的“门槛”会随疲劳、心情、环境而变，同一件事今天高明天低。而且化学反应一旦翻过去，放出的热会自动带动下一批分子，人却不一定，跑完第一次，第二天的门槛未必变低。火能自己蔓延，习惯得靠别的机制来维持。</p>
+<p>最后留一个可以自己推一推的问题。</p>
+<blockquote>
+<p>冷冻保存精子、胚胎或者某些药品时，人们会尽量快速降温，还会加入专门的保护剂。按本文的思路，降温是在压哪一类反应的速度？如果一个对质量有害的反应门槛很高，另一个门槛很低，同样从室温降到零下，哪一个被压得更狠？反过来，有没有一些情况，降温反而会让某件坏事更容易发生？（提示：结冰这件事本身，也有它自己的门槛。）</p>
+</blockquote>
+<p>如果更习惯从工程的角度想，也可以换个场景：一个服务的重试机制，请求失败后等待一段随机时间再试。“随机等待”和“分子靠偶然的猛撞翻过门槛”，是同一种机制吗？系统负载升高时，超时失败的比例往往不是线性上升，而是突然陡增，这和本文的哪一部分更像，哪里又不像？</p>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><ul>
+<li>Svante Arrhenius (1889). Über die Reaktionsgeschwindigkeit bei der Inversion von Rohrzucker durch Säuren. <em>Zeitschrift für physikalische Chemie</em>, 4, 226 页起. <a target="_blank" rel="noopener" href="https://zenodo.org/record/1749766">Zenodo 全文</a>；<a target="_blank" rel="noopener" href="https://web.lemoyne.edu/GIUNTA/arrlaw.html">Le Moyne College 节选与英译</a>。范特霍夫“每升高一度速度提高百分之十到十五”的说法据该节选中阿伦尼乌斯的转述；本文未通读德文原文。</li>
+<li>J. H. van ‘t Hoff (1884). <em>Études de dynamique chimique</em>. 本文只引用其关于温度与反应速度的工作在阿伦尼乌斯论文中的转述，未读原书。</li>
+<li>Anna Radzicka &amp; Richard Wolfenden (1995). A Proficient Enzyme. <em>Science</em>, 267(5194), 90–93. <a target="_blank" rel="noopener" href="https://ui.adsabs.harvard.edu/abs/1995Sci...267...90R/abstract">摘要</a>。7800 万年与 10 的 17 次方倍据摘要；酶促反应约 18 毫秒的半衰期据 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/OMP_decarboxylase">维基百科 OMP decarboxylase 条目</a> 及其引用的后续文献，不同来源给出 17 到 18 毫秒。</li>
+<li>钻石转化为石墨的自由能变化约为每摩尔 -2.9 千焦，以及在人体温度下慢到无法察觉的说法，据威斯康星大学普通化学教材 <a target="_blank" rel="noopener" href="https://wisc.pb.unizin.org/chem109fall2022/?p=578">Chem 109 线上讲义</a>。</li>
+<li>安全火柴的成分与点燃过程，据英国皇家化学会教育资源 <a target="_blank" rel="noopener" href="https://edu.rsc.org/download?ac=11207">The chemistry of matches</a> 及 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Match">维基百科 Match 条目</a>。不同资料对火柴头中可燃成分的描述略有差异，本文只写了较一致的部分。</li>
+</ul>
+<p>“温度每高十度速度翻倍”的倍数表、冰箱的倍数以及“削低约 97 千焦”的换算，均为按阿伦尼乌斯式自行计算，假设指前因子不随温度变化；行李箱、人群、跑鞋和服务重试的例子是为说明机制构造的。图 1 至图 3 为作者绘制的示意图。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz">Lihq</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz/2026/12/20/activation-energy/">https://blog.lihq.xyz/2026/12/20/activation-energy/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.lihq.xyz" target="_blank">Lihq - Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%8C%96%E5%AD%A6/">化学</a><a class="post-meta__tags" href="/tags/%E5%8C%96%E5%AD%A6%E5%8F%8D%E5%BA%94%E9%80%9F%E7%8E%87/">化学反应速率</a><a class="post-meta__tags" href="/tags/%E5%82%AC%E5%8C%96/">催化</a></div><div class="post-share"><div class="social-share" data-image="https://blog-1256184194.file.myqcloud.com/img/202612/20261219-温暖极夜-bing.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A1%8C%E4%B8%8A%E9%82%A3%E5%BC%A0%E7%BA%B8%EF%BC%8C%E5%9C%A8%E2%80%9C%E7%AD%89%E2%80%9D%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">桌上那张纸，在“等”什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A8%E8%A1%8C%E6%9D%8E%E7%AE%B1%E8%BF%87%E9%97%A8%E6%A7%9B"><span class="toc-number">2.</span> <span class="toc-text">推行李箱过门槛</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%BD%E4%B8%8D%E8%83%BD%EF%BC%8C%E5%92%8C%E5%A4%9A%E5%BF%AB%EF%BC%8C%E6%98%AF%E4%B8%A4%E5%BC%A0%E8%A1%A8"><span class="toc-number">3.</span> <span class="toc-text">能不能，和多快，是两张表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%81%AB%E6%9F%B4%E9%82%A3%E4%B8%80%E4%B8%8B%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">4.</span> <span class="toc-text">火柴那一下做了什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B8%A9%E5%BA%A6%E9%AB%98%E5%8D%81%E5%BA%A6%EF%BC%8C%E5%BF%AB%E5%A4%9A%E5%B0%91"><span class="toc-number">5.</span> <span class="toc-text">温度高十度，快多少</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8D%E7%BF%BB%E5%B1%B1%EF%BC%8C%E6%8C%96%E4%B8%80%E6%9D%A1%E9%9A%A7%E9%81%93"><span class="toc-number">6.</span> <span class="toc-text">不翻山，挖一条隧道</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E4%BB%AC%E8%87%AA%E5%B7%B1%E5%B0%B1%E6%98%AF%E4%B8%80%E5%BC%A0%E6%B2%A1%E7%83%A7%E8%B5%B7%E6%9D%A5%E7%9A%84%E7%BA%B8"><span class="toc-number">7.</span> <span class="toc-text">我们自己就是一张没烧起来的纸</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%80%9F%E7%94%A8%E8%BF%99%E4%B8%AA%E8%AF%8D%E6%97%B6%EF%BC%8C%E5%93%AA%E9%87%8C%E5%AF%B9%E5%BE%97%E4%B8%8A"><span class="toc-number">8.</span> <span class="toc-text">借用这个词时，哪里对得上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%A5%E6%BA%90"><span class="toc-number">9.</span> <span class="toc-text">来源</span></a></li></ol></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By Lihq</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></span></div><div class="footer_custom_text"><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/"><img class="icp-icon" src="/img/icp.png"><span>粤ICP备19004202号</span></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: '60c6f77248061e1b2d42',
+      clientSecret: '43652c3d2a62a639e679efaf12d176a7e70a6e45',
+      repo: 'lihq1403.github.io',
+      owner: 'lihq1403',
+      admin: ['lihq1403'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || '188cc53fa21a87cd4844f6f9caa265fb'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !true) {
+    if (true) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
