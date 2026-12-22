@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>地壳均衡：喜马拉雅山为什么“太轻”了 | Lihq - Blog</title><meta name="author" content="Lihq,lihqing1403@gmail.com"><meta name="copyright" content="Lihq"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="喜马拉雅山把铅垂线拽歪的程度，只有计算值的三分之一。从一杯冰块讲到看不见的山根，再看看冰盖化掉一万多年后仍在上升的北欧，以及为什么山谷越挖越深，山峰反而可能更高。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="地壳均衡：喜马拉雅山为什么“太轻”了">
+<meta property="og:url" content="https://blog.lihq.xyz/2026/12/22/isostasy/index.html">
+<meta property="og:site_name" content="Lihq - Blog">
+<meta property="og:description" content="喜马拉雅山把铅垂线拽歪的程度，只有计算值的三分之一。从一杯冰块讲到看不见的山根，再看看冰盖化掉一万多年后仍在上升的北欧，以及为什么山谷越挖越深，山峰反而可能更高。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/20261221-最长之夜的金色光芒-bing.jpg">
+<meta property="article:published_time" content="2026-12-22T05:13:00.000Z">
+<meta property="article:modified_time" content="2026-12-22T05:13:40.857Z">
+<meta property="article:author" content="Lihq">
+<meta property="article:tag" content="物理">
+<meta property="article:tag" content="地球科学">
+<meta property="article:tag" content="科学史">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/20261221-最长之夜的金色光芒-bing.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "地壳均衡：喜马拉雅山为什么“太轻”了",
+  "url": "https://blog.lihq.xyz/2026/12/22/isostasy/",
+  "image": "https://blog-1256184194.file.myqcloud.com/img/202612/20261221-最长之夜的金色光芒-bing.jpg",
+  "datePublished": "2026-12-22T05:13:00.000Z",
+  "dateModified": "2026-12-22T05:13:40.857Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lihq",
+      "url": "https://blog.lihq.xyz"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/images/favicon.ico"><link rel="canonical" href="https://blog.lihq.xyz/2026/12/22/isostasy/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//hm.baidu.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f019d76492b1609705ace48062327af9";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '地壳均衡：喜马拉雅山为什么“太轻”了',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="Lihq - Blog" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://blog-1256184194.file.myqcloud.com/2019/12/23/a34b7b13cd5d8.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">50</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">48</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://blog-1256184194.file.myqcloud.com/img/202612/20261221-最长之夜的金色光芒-bing.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Lihq - Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">地壳均衡：喜马拉雅山为什么“太轻”了</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">地壳均衡：喜马拉雅山为什么“太轻”了</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-22T05:13:00.000Z" title="发表于 2026-12-22 13:13:00">2026-12-22</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-22T05:13:40.857Z" title="更新于 2026-12-22 13:13:40">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A4%E7%9F%A5%E6%89%A9%E5%B1%95/">认知扩展</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">4852</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>19 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="对不上的-5-秒"><a href="#对不上的-5-秒" class="headerlink" title="对不上的 5 秒"></a>对不上的 5 秒</h2><p>19 世纪上半叶，英国人在印度做了一场规模惊人的测量，叫大三角测量。其中一段，是要弄清北边的卡利亚纳（Kaliana）和南边的卡利安布尔（Kalianpur）到底隔多远。两地相距约 371 英里，差不多 600 公里。</p>
+<p>他们用了两种互相独立的办法。</p>
+<p>一种是在地面上量：拉出一条基线，再用一个接一个的三角形推过去。另一种是看天：在两地分别测同一批恒星的高度，算出各自的纬度，纬度差乘上地球的尺寸，就是距离。</p>
+<p>两个结果差了 5.236 角秒。1 角秒是 1 度的三千六百分之一，换到地面上，5 角秒多一点大约是 160 米。</p>
+<p>600 公里差 160 米，听着已经很准了。可对这批测量员来说，这个误差大得没法解释。到底哪边出了错？</p>
+<h2 id="嫌疑最大的，是那座山"><a href="#嫌疑最大的，是那座山" class="headerlink" title="嫌疑最大的，是那座山"></a>嫌疑最大的，是那座山</h2><p>看天的办法有个软肋：要量星星有多高，先得知道哪个方向是“正上方”。当时的仪器靠铅垂线或水准来确定竖直方向，也就是一根线吊着重物，看它指向哪里。</p>
+<p>如果旁边有一座巨大的山，山也有引力，重物就会被山拽过去一点点，线就歪了。线一歪，“正上方”就歪了，纬度跟着错。</p>
+<p>北边的卡利亚纳离喜马拉雅山近，歪得多；南边的卡利安布尔离得远，歪得少。两边歪得不一样，差出几角秒，非常合理。</p>
+<p>于是加尔各答的会吏长、数学功底很好的约翰·亨利·普拉特（John Henry Pratt）动手算了：把喜马拉雅山和后面的高原切成许多小块，逐块估计质量，再把引力加起来。结果 1855 年发表在《皇家学会哲学汇刊》上：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>两地铅垂线偏转之差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实际要解释的误差</td>
+<td>5.236 角秒</td>
+</tr>
+<tr>
+<td>按山的体积算出来的</td>
+<td>15.885 角秒</td>
+</tr>
+</tbody></table>
+<p>方向对了，大小却是三倍。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/isostasy/plumb-sketch.svg" alt="左侧是喜马拉雅山，右侧依次是卡利亚纳和卡利安布尔两个测站，各吊着一根被山拉歪的铅垂线，近处歪得多，远处歪得少。下方两根横条对比：测量中出现的误差 5.236 角秒，按山体算出的 15.885 角秒，约为三倍"></p>
+<p><em>图 1：山确实在拽铅垂线，但拽得远没有它的个头那么用力。偏转角度画得极度夸张。</em></p>
+<p>原来的谜题是“为什么有误差”，现在变成了一个更怪的谜题：<strong>误差为什么这么小？</strong> 喜马拉雅山明明就在那里，它的引力去哪了？</p>
+<p>难道山是空心的？</p>
+<h2 id="先看一杯冰块"><a href="#先看一杯冰块" class="headerlink" title="先看一杯冰块"></a>先看一杯冰块</h2><p>放下山，倒一杯水，丢几块大小不同的冰进去。</p>
+<p>大冰块露出水面的部分高，小冰块露出的部分矮。那水面下呢？大冰块也沉得更深。你不用低头看杯子侧面，只看水面上露出多少，就能猜到下面还有多少：冰的密度大约是水的九成，所以露出一成，下面就藏着九成。</p>
+<p>再做一件事：把大冰块露出来的那一截敲掉。剩下的冰会怎样？它会往上浮一点，又露出新的一截。</p>
+<p>这里有两条规律，后面全靠它们：</p>
+<ol>
+<li><strong>露得越高，藏得越深。</strong> 高出来的部分不是被水面“顶住”的，是被下面更大的一块浮力托住的。</li>
+<li><strong>上面减重，整体会上浮。</strong> 敲掉一截，高度不会照原样少掉一截。</li>
+</ol>
+<p>现在把冰换成山。</p>
+<h2 id="艾里的木筏"><a href="#艾里的木筏" class="headerlink" title="艾里的木筏"></a>艾里的木筏</h2><p>普拉特的论文 1854 年 12 月在皇家学会宣读，第二年 1 月，当时的皇家天文学家乔治·艾里（George Airy）就交来一篇只有几页的回应。他承认自己一开始也很惊讶，可想了想又觉得，这个结果非但不奇怪，本来就该预料到。</p>
+<p>他的理由从一个反问开始：一片宽一百英里、高两英里的高地，凭什么不塌？</p>
+<p>我们习惯觉得，山放在地上，就像砖放在桌上，下面够硬就行。艾里做了个粗略的估算：如果地壳只是一层硬壳，盖在能缓慢变形的东西上面，那么要靠岩石自身的强度扛住这样一片高地，岩石得结实到能吊起一根二十英里长的石柱。没有这种石头。</p>
+<p>既然硬扛不住，高地又确实立在那里，那就只剩一种可能：它是<strong>浮着</strong>的。艾里打了个比方：地壳就像水面上的木筏，如果看到其中一根木头比别的高出一截，那它的底面一定也比别的沉得更深。</p>
+<p>也就是说，山下面有一条“根”，由较轻的地壳岩石构成，插进更重的地幔里。这就是<strong>地壳均衡</strong>，英文 isostasy，这个名字要等到几十年后才由美国地质学家达顿起好。白话说就是：<strong>地表的高低，大体是轻的地壳浮在重的地幔上，各处浮力和重量达成平衡的结果。</strong></p>
+<p>根有多深，可以像冰块那样算。取地壳密度 2750、地幔密度 3300（单位千克每立方米），山高出 1 份，多出的重量要靠根来补；每 1 份根，因为用轻的岩石换掉了重的岩石，能提供两者的密度差 550 那么多的浮力。所以：</p>
+<blockquote>
+<p>根的深度 = 山高 × 2750 ÷（3300 − 2750）= 山高 × 5</p>
+</blockquote>
+<p><strong>地面上每高出 1 公里，下面大约藏着 5 公里。</strong></p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/isostasy/root-sketch.svg" alt="左边是一杯水里的大小两块冰，大冰块露得高也沉得深；右边是地壳剖面，高山下面有一条伸进地幔的根，标注山高 1 份、根深约 5 份"></p>
+<p><em>图 2：左边是冰块，右边是山。比例不同，道理一样：露得越高，藏得越深。</em></p>
+<p>和冰块对不上的地方得说清楚。地幔不是水，也不是岩浆，它绝大部分是固体。只是在高温高压和漫长的时间里，固体岩石也能极慢地流动，有点像一块很硬的蜡：敲它是脆的，压上很久会变形。艾里为了把道理讲清楚，把它假设成了完全的液体，并且说明了这只是假设。</p>
+<h2 id="引力没有消失，是被抵消了"><a href="#引力没有消失，是被抵消了" class="headerlink" title="引力没有消失，是被抵消了"></a>引力没有消失，是被抵消了</h2><p>有了根，引力的谜题就解开了。</p>
+<p>山本身多出一份质量，会拽铅垂线。但山根那里，本该是重的地幔，却换成了轻的地壳，等于少了一份质量。按均衡的道理，<strong>多出的和少掉的正好一样多</strong>。</p>
+<p>站得远远地看，一份“多”和一份“少”几乎在同一个方向上，于是互相抵消。走近了，山就在旁边，根却在几十公里深的脚下，方向和距离都不同，就抵消不干净。</p>
+<p>可以用一个极简的模型感受一下。把山和根各当成一个点，根的中心放在山下方 50 公里处（这是为了说明而构造的数字），看看山的水平拉力还剩多少：</p>
+<table>
+<thead>
+<tr>
+<th>离山的距离</th>
+<th>抵消之后剩下的水平拉力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>50 公里</td>
+<td>约 65%</td>
+</tr>
+<tr>
+<td>100 公里</td>
+<td>约 28%</td>
+</tr>
+<tr>
+<td>600 公里</td>
+<td>约 1%</td>
+</tr>
+</tbody></table>
+<p>所以普拉特的计算并没有大错。他把看得见的都算进去了，漏掉的是看不见的那一半。</p>
+<p>这种错很容易重演：<strong>一样东西的影响比预想的小，不一定是它本身弱，也可能有另一样东西在跟着它一起变，方向恰好相反。</strong> 只盯着看得见的那个，怎么复核都是对的，结论却是错的。</p>
+<h2 id="普拉特并不服气"><a href="#普拉特并不服气" class="headerlink" title="普拉特并不服气"></a>普拉特并不服气</h2><p>如果故事停在这里，就成了“天才一眼看穿”。实际上普拉特读了艾里的解释，不同意，而且反对得有理有据。</p>
+<p>1859 年他写道，当时最像样的物理计算认为地壳至少有八百到一千英里厚，哪来艾里那种薄壳？而且岩石冷却凝固时会收缩，凝固后的壳应该更重才对，怎么会浮着？</p>
+<p>他接受“山下面缺了一些质量”，但给出另一种缺法。后来整理成的普拉特模型是这样的：各处的柱子底部在同一个深度上，高的地方不是因为根深，而是因为<strong>整根柱子密度更低</strong>，像发得更蓬的面团，同样重，却更高。</p>
+<p>一个说“厚薄不同”，一个说“轻重不同”。麻烦的是，这两种情况都能让远处的铅垂线几乎不歪。光靠铅垂线，很难判他们谁对。</p>
+<p>要分出胜负，得换一种能看到地下的工具。后来有了地震波：波在地壳底部会发生反射和转换，由此能推算地壳有多厚。大陆地壳平均大约 40 公里，而对青藏高原北部的一项地震研究给出的地壳平均厚度是 65 到 70 公里。</p>
+<p>拿上面的公式对一下：高原高出海面 5 公里左右，加上 5 倍的根，多出约 30 公里，再加平均的 40 公里，约 70 公里。一个 1855 年的木筏比方，粗算下来相当接近。</p>
+<p>那普拉特就输了吗？也没有。大洋中间的海岭高高隆起，主要并不是因为那里的地壳厚，而是下面的岩石更热、更轻，这更接近普拉特的思路。真实的地球两种办法都用。</p>
+<h2 id="把三公里厚的冰搬走"><a href="#把三公里厚的冰搬走" class="headerlink" title="把三公里厚的冰搬走"></a>把三公里厚的冰搬走</h2><p>如果地面真是浮着的，那应该能看到它“上浮”。冰块敲掉一截会浮起来，地呢？</p>
+<p>大自然做过这个实验。大约两万年前的末次冰盛期，北欧压着巨大的冰盖，波罗的海一带冰厚可达 3000 米，把地面压下去五百多米。后来冰化了，重量没了。</p>
+<p>水里的冰块会立刻弹起来，地却不会。地幔太黏了，得慢慢流回来。更像的场景是记忆棉枕头：手压出一个坑，手拿开之后，坑还在，过一会儿才慢慢鼓回来。</p>
+<p>只是这个“过一会儿”是上万年。直到今天，芬兰和瑞典之间的克瓦尔肯一带，每年还在上升约 9 毫米。对岸瑞典的高海岸，能在海拔 286 米的山上找到古代的海岸线。美国宇航局的介绍提到，剩下的凹陷大约还有 100 米，要再花几千年才能补平。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/isostasy/rebound-sketch.svg" alt="三幅并排的小图：第一幅，厚冰盖压在地壳上，地面下凹，地幔被挤向两侧；第二幅，冰已融化，地面仍然下凹；第三幅，地幔缓慢流回，地面逐渐抬升，现在约每年 9 毫米"></p>
+<p><em>图 3：冰走了，坑还在。地面用上万年的时间，回应一件早就结束的事。凹陷深度为夸张画法。</em></p>
+<p>9 毫米一年听着很少，但那一带地势极平，海水退一点就露出一大片。有一项估计说，波的尼亚湾沿岸每年新增陆地约 700 公顷。人什么都没做，家门口的地就多了。</p>
+<p>我觉得这一段最有意思的是时间差。今天地面在动，今天却找不到原因；原因在一万多年前就消失了。看到一个系统正在变化，我们会本能地去找“最近发生了什么”，可有些变化是在还很久以前的账。</p>
+<h2 id="越削越高的山峰"><a href="#越削越高的山峰" class="headerlink" title="越削越高的山峰"></a>越削越高的山峰</h2><p>现在可以来猜一个反直觉的问题了。</p>
+<p>河流和冰川不停地侵蚀一片山地，把石头磨碎，运到海里。山峰会变矮，还是变高？</p>
+<p>先看均匀削掉一层的情况。削掉 1000 米岩石，重量减少，整片地会上浮大约 1000 × 2750 ÷ 3300，约 830 米。所以地面只矮了约 170 米。想把一座山真正磨平，得削掉远比它的高度多得多的石头，根会一边浮上来一边补货。</p>
+<p>再看不均匀的情况。河流主要往下切山谷，山尖上的硬石头磨得慢。假设平均下来，整片山地少了 1000 米厚的岩石，但全是从山谷里挖走的，山尖一点没少。上浮是整片一起浮的，于是：</p>
+<ul>
+<li>整片山地上浮约 830 米；</li>
+<li>山谷被挖深，扣掉上浮之后仍然变低；</li>
+<li>山尖没有被削，却跟着整体上浮，<strong>比原来高了约 830 米</strong>。</li>
+</ul>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/isostasy/erosion-sketch.svg" alt="三幅并排的山体剖面：侵蚀前是一块平顶高地；侵蚀挖走山谷，虚线标出失去的岩石；上浮之后，山尖超过了原来的高度线，红色箭头标出多出来的高度，整片地的平均高度却下降了"></p>
+<p><em>图 4：平均高度下降，最高点反而上升。假设山尖完全不被侵蚀，是理想化的极端情况。</em></p>
+<p>平均高度降低了，最高点却升高了。两句话都对，取决于你量的是什么。</p>
+<p>这不只是推演。1990 年，莫尔纳和英格兰在《自然》上讨论过一个“鸡生蛋还是蛋生鸡”的问题：许多山脉近几百万年显得在加速隆起，人们常说是山升高改变了气候。他们提醒，也可能反过来，气候变化加强了侵蚀，侵蚀引起上浮，看起来就像山在被推高。</p>
+<p>更近的例子就是珠穆朗玛峰。2024 年一项研究用模型推算，约 8.9 万年前，附近的阿伦河并入了另一条水系，水量变大，切谷更猛，周围减重上浮，让珠峰额外高出大约 15 到 50 米。也有同行提醒，河流改道的时间并不确定，这个数字还依赖很难确定的长期抬升和侵蚀速度。而且要分清主次：把喜马拉雅山推起来的主力是板块碰撞，侵蚀带来的上浮只是在上面加了一点。</p>
+<h2 id="小山不需要根"><a href="#小山不需要根" class="headerlink" title="小山不需要根"></a>小山不需要根</h2><p>那是不是每座山下面都有根？你家附近的小山包，是不是也浮着？</p>
+<p>并不是。冰块模型里，每一块冰各浮各的，互不相干。真实的地壳和地幔最上层是连在一起的一块硬板，有一定的抗弯能力。小山压上去，就像一本书放在厚木板上，板子自己就扛住了，几乎不弯；一整片高原压上去，板子才会明显弯下去，非得靠浮力来托。所以<strong>载荷越宽，越像浮着；越窄，越像搁在桌上。</strong></p>
+<p>艾里自己就说过，他的推理不适用于苏格兰榭赫伦山那样的单座山，只适用于印度北边那种范围极大的高地。</p>
+<p>忘了这个边界，连科学史都会讲错。18 世纪 30 年代末，布盖在南美的钦博拉索山做过类似的铅垂线测量，预计偏转 103 角秒，实测只有 7 角秒左右。这常被当成“山有根”的早期证据。但 2010 年斯莫尔伍德用数字地形重新计算，发现均衡效应在那里可以忽略，把真实地形老老实实算进去，布盖的实测值本来就在误差范围之内。同样是“比预想的小”，喜马拉雅那次是漏了山根，这一次却是预计值本身算大了。</p>
+<p>所以，“看着像同一种现象”还不够，得问一句：这里的尺度，够不够让它浮起来？</p>
+<p>最后留个问题，可以慢慢想：</p>
+<blockquote>
+<p>格陵兰冰盖中部的岩石地面，有不少地方低于海平面。假如冰全部融化，那里会先变成什么样，几万年后又会变成什么样？如果有人在冰刚化完时画了一张地图，另一个人在两万年后画了一张，他们会对“格陵兰本来的样子”得出一样的结论吗？冰化之后，附近海岸边的人看到的海面，是只会上升吗？</p>
+</blockquote>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><ul>
+<li>J. H. Pratt (1855). On the attraction of the Himalaya Mountains, and of the elevated regions beyond them, upon the plumb-line in India. <em>Philosophical Transactions of the Royal Society of London</em>, 145, 53–100. <a target="_blank" rel="noopener" href="https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-108510/">全文 OCR</a>。5.236 与 15.885 角秒据此，本文查阅了相关段落，未通读全文。</li>
+<li>G. B. Airy (1855). On the computation of the effect of the attraction of mountain-masses, as disturbing the apparent astronomical latitude of stations in geodetic surveys. <em>Philosophical Transactions</em>, 145, 101–104. <a target="_blank" rel="noopener" href="https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-108511/">全文 OCR</a>。木筏比方、石柱估算和对榭赫伦山的限定均据原文；“砖放在桌上”是本文的说法。艾里假设的地壳厚度等数字与今天的认识不同。</li>
+<li>J. H. Pratt (1859). On the deflection of the plumb-line in India, caused by the attraction of the Himmalaya Mountains and of the elevated regions beyond. <em>Philosophical Transactions</em>, 149, 745–778. <a target="_blank" rel="noopener" href="https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-108715/">全文 OCR</a>。两地 371 英里的距离和对艾里的反驳据此，本文只查阅了相关段落。</li>
+<li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Isostasy">维基百科 Isostasy 条目</a>。密度取值、山根约为山高 5 倍、大陆地壳平均约 40 公里、普拉特模型的现代表述据此。达顿提出 isostasy 一词的年份，不同资料有 1882 年和 1889 年两种说法。</li>
+<li>H. Yue 等 (2012). Lithospheric and upper mantle structure of the northeastern Tibetan Plateau. <em>Journal of Geophysical Research</em>, 117, B05307. <a target="_blank" rel="noopener" href="https://igppweb.ucsd.edu/~wenyuanfan/Yueetal_JGR_2012.pdf">论文 PDF</a>。青藏高原北部地壳平均厚 65 到 70 公里据摘要，本文未读全文。</li>
+<li>NASA Earth Observatory. <a target="_blank" rel="noopener" href="https://science.nasa.gov/earth/earth-observatory/uplift-underway-in-finlands-kvarken-archipelago-153740/">Uplift Underway in Finland’s Kvarken Archipelago</a>。冰厚、下压深度、每年约 9 毫米、286 米古海岸线、剩余约 100 米和每年约 700 公顷据此。</li>
+<li>P. Molnar &amp; P. England (1990). Late Cenozoic uplift of mountain ranges and global climate change: chicken or egg? <em>Nature</em>, 346, 29–34. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/346029a0">链接</a>。本文未读全文，据检索到的摘录和 <a target="_blank" rel="noopener" href="https://blogs.egu.eu/divisions/ts/2022/01/07/ts-must-read-molnar-england-1990-late-cenozoic-uplift-of-mountain-ranges-and-global-climate-change-chicken-or-egg/">欧洲地球科学联合会博客的介绍</a>。</li>
+<li>X. Han 等 (2024). Recent uplift of Chomolungma enhanced by river drainage piracy. <em>Nature Geoscience</em>, 17, 1031–1037. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41561-024-01535-w">链接</a>。本文未读全文，据摘要和 <a target="_blank" rel="noopener" href="https://eos.org/articles/a-pirate-river-may-be-giving-mount-everest-a-boost">Eos 的报道</a>。</li>
+<li>J. R. Smallwood (2010). Bouguer redeemed: the successful 1737–1740 gravity experiments on Pichincha and Chimborazo. <em>Earth Sciences History</em>, 29(1), 1–25. <a target="_blank" rel="noopener" href="https://esh.kglmeridian.com/view/journals/eshi/29/1/article-p1.xml">链接</a>。本文未读全文，据摘要。</li>
+</ul>
+<p>引力抵消表格由本文用两个点质量的简化模型计算，侵蚀 1000 米的例子也是构造的理想情况。杯中冰块、记忆棉和木板是帮助理解的类比。图 1 至图 4 为作者绘制的示意图，其中的地形、角度和凹陷不按真实比例。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz">Lihq</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz/2026/12/22/isostasy/">https://blog.lihq.xyz/2026/12/22/isostasy/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.lihq.xyz" target="_blank">Lihq - Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%89%A9%E7%90%86/">物理</a><a class="post-meta__tags" href="/tags/%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%A6/">地球科学</a><a class="post-meta__tags" href="/tags/%E7%A7%91%E5%AD%A6%E5%8F%B2/">科学史</a></div><div class="post-share"><div class="social-share" data-image="https://blog-1256184194.file.myqcloud.com/img/202612/20261221-最长之夜的金色光芒-bing.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E4%B8%8D%E4%B8%8A%E7%9A%84-5-%E7%A7%92"><span class="toc-number">1.</span> <span class="toc-text">对不上的 5 秒</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AB%8C%E7%96%91%E6%9C%80%E5%A4%A7%E7%9A%84%EF%BC%8C%E6%98%AF%E9%82%A3%E5%BA%A7%E5%B1%B1"><span class="toc-number">2.</span> <span class="toc-text">嫌疑最大的，是那座山</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E7%9C%8B%E4%B8%80%E6%9D%AF%E5%86%B0%E5%9D%97"><span class="toc-number">3.</span> <span class="toc-text">先看一杯冰块</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%89%BE%E9%87%8C%E7%9A%84%E6%9C%A8%E7%AD%8F"><span class="toc-number">4.</span> <span class="toc-text">艾里的木筏</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E5%8A%9B%E6%B2%A1%E6%9C%89%E6%B6%88%E5%A4%B1%EF%BC%8C%E6%98%AF%E8%A2%AB%E6%8A%B5%E6%B6%88%E4%BA%86"><span class="toc-number">5.</span> <span class="toc-text">引力没有消失，是被抵消了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%99%AE%E6%8B%89%E7%89%B9%E5%B9%B6%E4%B8%8D%E6%9C%8D%E6%B0%94"><span class="toc-number">6.</span> <span class="toc-text">普拉特并不服气</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E4%B8%89%E5%85%AC%E9%87%8C%E5%8E%9A%E7%9A%84%E5%86%B0%E6%90%AC%E8%B5%B0"><span class="toc-number">7.</span> <span class="toc-text">把三公里厚的冰搬走</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B6%8A%E5%89%8A%E8%B6%8A%E9%AB%98%E7%9A%84%E5%B1%B1%E5%B3%B0"><span class="toc-number">8.</span> <span class="toc-text">越削越高的山峰</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E5%B1%B1%E4%B8%8D%E9%9C%80%E8%A6%81%E6%A0%B9"><span class="toc-number">9.</span> <span class="toc-text">小山不需要根</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%A5%E6%BA%90"><span class="toc-number">10.</span> <span class="toc-text">来源</span></a></li></ol></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By Lihq</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></span></div><div class="footer_custom_text"><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/"><img class="icp-icon" src="/img/icp.png"><span>粤ICP备19004202号</span></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: '60c6f77248061e1b2d42',
+      clientSecret: '43652c3d2a62a639e679efaf12d176a7e70a6e45',
+      repo: 'lihq1403.github.io',
+      owner: 'lihq1403',
+      admin: ['lihq1403'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || '8d790a2ad38056cfc1387fd373c949e6'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !true) {
+    if (true) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
