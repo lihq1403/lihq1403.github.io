@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>视差：眨眨眼，就能量出星星有多远 | Lihq - Blog</title><meta name="author" content="Lihq,lihqing1403@gmail.com"><meta name="copyright" content="Lihq"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="竖起拇指轮流闭眼，它会在背景上跳一下，跳多少就藏着它有多远。同样的办法拿去量星星，第谷什么也没看见，胡克看见了假的，布拉德雷看见了别的，两百多年后才有人想到该盯着两颗星一起看。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="视差：眨眨眼，就能量出星星有多远">
+<meta property="og:url" content="https://blog.lihq.xyz/2026/12/24/parallax/index.html">
+<meta property="og:site_name" content="Lihq - Blog">
+<meta property="og:description" content="竖起拇指轮流闭眼，它会在背景上跳一下，跳多少就藏着它有多远。同样的办法拿去量星星，第谷什么也没看见，胡克看见了假的，布拉德雷看见了别的，两百多年后才有人想到该盯着两颗星一起看。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/20261223-圣诞节前夜-bing.jpg">
+<meta property="article:published_time" content="2026-12-24T05:12:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T05:12:24.009Z">
+<meta property="article:author" content="Lihq">
+<meta property="article:tag" content="科学史">
+<meta property="article:tag" content="天文学">
+<meta property="article:tag" content="测量">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog-1256184194.file.myqcloud.com/img/202612/20261223-圣诞节前夜-bing.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "视差：眨眨眼，就能量出星星有多远",
+  "url": "https://blog.lihq.xyz/2026/12/24/parallax/",
+  "image": "https://blog-1256184194.file.myqcloud.com/img/202612/20261223-圣诞节前夜-bing.jpg",
+  "datePublished": "2026-12-24T05:12:00.000Z",
+  "dateModified": "2026-12-24T05:12:24.009Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lihq",
+      "url": "https://blog.lihq.xyz"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/images/favicon.ico"><link rel="canonical" href="https://blog.lihq.xyz/2026/12/24/parallax/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//hm.baidu.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f019d76492b1609705ace48062327af9";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '视差：眨眨眼，就能量出星星有多远',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="Lihq - Blog" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://blog-1256184194.file.myqcloud.com/2019/12/23/a34b7b13cd5d8.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">52</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">53</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://blog-1256184194.file.myqcloud.com/img/202612/20261223-圣诞节前夜-bing.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Lihq - Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">视差：眨眨眼，就能量出星星有多远</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-map-marked-alt"></i><span> 旅游</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/travel/2025%20%E6%97%A5%E6%9C%AC/"><i class="fa-fw fas fa-torii-gate"></i><span> 日本2025</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-comment-dots"></i><span> 摘抄</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/extract/2023/"><span> 2023</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">视差：眨眨眼，就能量出星星有多远</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-24T05:12:00.000Z" title="发表于 2026-12-24 13:12:00">2026-12-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-24T05:12:24.009Z" title="更新于 2026-12-24 13:12:24">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A4%E7%9F%A5%E6%89%A9%E5%B1%95/">认知扩展</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">4267</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>17 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="竖起拇指，眨两下眼"><a href="#竖起拇指，眨两下眼" class="headerlink" title="竖起拇指，眨两下眼"></a>竖起拇指，眨两下眼</h2><p>先做个小实验，不用离开椅子。</p>
+<p>伸直一只胳膊，竖起拇指，对准远处的一样东西，比如门框或者窗外的楼。闭上左眼看一下，再换成闭上右眼看一下。</p>
+<p>拇指跳了。它没动，动的是你的观察位置，从右眼换到了左眼。</p>
+<p>现在把拇指收回到鼻子前面一点，再眨一次。这回跳得厉害多了。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/parallax/thumb-sketch.svg" alt="手绘俯视图，左右两栏。左栏拇指离眼睛近，两只眼睛看过去的视线张得很开，落在背景墙上的两个红点相距很远；右栏拇指离眼睛远，两条视线夹角小，两个红点靠得近。两栏的眼睛间距相同"></p>
+<p><em>图 1：从上往下看。两只眼睛的间距没变，拇指越近，它在背景上跳得越远。</em></p>
+<p>坐车时也是这样。路边的树嗖嗖往后跑，远处的山慢慢挪，月亮干脆像在跟着你走。月亮当然没跟着谁，只是它太远了，你挪的这几公里，对它来说几乎等于没挪。</p>
+<p>换个位置看，东西相对背景错开的那个角度，就叫<strong>视差</strong>。它有一个特别好用的性质：知道自己挪了多远，再量出它跳了多大的角，就能反推它离你多远。整个过程不需要走到它跟前。</p>
+<p>那天上的星星呢？眨眨眼，它们一颗都不跳。</p>
+<h2 id="两只眼睛不够用"><a href="#两只眼睛不够用" class="headerlink" title="两只眼睛不够用"></a>两只眼睛不够用</h2><p>不跳，是因为两只眼睛离得太近了。</p>
+<p>成年人的瞳距大约 6.3 厘米。拇指放在 60 厘米外，左右眼看它的方向差了大约 6 度，很明显。可距离每远一倍，这个角就差不多小一半。</p>
+<p>人眼能分清的细节大约是 1 角分，也就是 1 度的六十分之一。按这个粗算，6.3 厘米的间距到两百米开外就很吃力了。双眼配合时其实能察觉更细的差别，实际能再远一些，但总归有个头。</p>
+<p>想看得更远，办法也直白：<strong>把两只眼睛的距离拉开</strong>。这段距离叫<strong>基线</strong>。测量员量河宽，不用下水，在岸边隔几十米选两个点，分别瞄准对岸的同一棵树，就是把一只眼睛搬到了几十米外。</p>
+<p>量星星，几十米远远不够。那人类能拿到的最长的基线是什么？</p>
+<p>如果地球绕着太阳转，答案就在脚下。今天看一眼，半年后再看一眼，我们已经到了太阳的另一边，两次观察隔着大约 3 亿公里。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/parallax/orbit-sketch.svg" alt="手绘示意：中间是太阳，左右两侧分别是一月和七月的地球，两条视线经过上方一颗较近的星，落在更远的背景星之间的不同位置。黄色高亮标出地球轨道半径，红色弧线标出视差角 p，注明不按比例"></p>
+<p><em>图 2：地球从太阳一侧走到另一侧，近处的星会相对背景错开。天文学里说的视差 p 取的是一半，也就是对应日地距离的那个角。图不按比例，真实的角小得画不出来。</em></p>
+<p>这里有一处和拇指实验对不上：两只眼睛是同时看的，地球的“两只眼睛”却隔了半年。半年里星星自己可能也在走，仪器可能热胀冷缩。先记住这一点，后面大家基本都栽在这上面。</p>
+<h2 id="第谷什么也没看见"><a href="#第谷什么也没看见" class="headerlink" title="第谷什么也没看见"></a>第谷什么也没看见</h2><p>反过来想，这也成了一个检验：如果地球真的绕着太阳转，近处的星就该每年来回晃一次。</p>
+<p>16 世纪末，丹麦天文学家第谷·布拉赫认真对待了这件事。他没有望远镜，但他的星位测量已经能准到 1 角分左右，是当时最好的水平。</p>
+<p>他没看到星星晃。</p>
+<p>没看到，可以有两种解释：</p>
+<ol>
+<li>地球没动。</li>
+<li>地球动了，但星星太远，晃得太小，看不出来。</li>
+</ol>
+<p>哥白尼一派选第 2 种。第谷就顺着往下算：要让一整年的晃动不超过 1 角分，星星得在将近 7000 倍日地距离之外，比当时已知最远的行星土星还远 700 多倍。中间这么大一片，全是空的？</p>
+<p>更麻烦的还在后面。那时候大家觉得星星看上去是有大小的，第谷量出来，一等星的直径大约 2 角分。看着这么大，又离得这么远，那它本身得多大？算下来，一颗普通的三等星，就得和整个地球轨道差不多大，太阳在它面前只是个小点。</p>
+<p>哥白尼派的罗特曼回应说，这有什么荒谬的，造物主的宫殿本来就该大。第谷不买账。</p>
+<p>停一下，如果你活在那个时候，手里只有这些证据，你会站哪边？</p>
+<p>今天我们知道第谷选错了。可他的推理并不蠢，“如果动了就该看到晃”，这一步是对的。出问题的是一个谁也没起疑的数字：星星看上去的那个“大小”是假的，那是光在眼睛里糊开的一小团，不是星星的身子。后来有了望远镜，看到的小圆面依然是假的，是光经过镜筒口时散开造成的。</p>
+<p>所以“没看见”到底说明了什么？它没有告诉第谷地球不动，只划出了一条界线：<strong>要么没有，要么比我能看见的还小</strong>。仪器有多粗，这条界线就有多松。</p>
+<h2 id="胡克看见了，可惜是假的"><a href="#胡克看见了，可惜是假的" class="headerlink" title="胡克看见了，可惜是假的"></a>胡克看见了，可惜是假的</h2><p>仪器变好以后，情况反而更乱了。</p>
+<p>1669 年，英国的罗伯特·胡克，就是弹簧定律的那位，把望远镜直接装进自己的住处，竖着对准天顶，专等一颗叫天棓四的星从头顶经过。这个设计很聪明，星光从正上方下来，不容易被大气折弯。</p>
+<p>1674 年他发表结果：测到视差了。</p>
+<p>证据是四次观测。这四个点，看上去也确实符合视差该有的样子。</p>
+<p>但同行们不太信。四次太少，望远镜也不牢靠。后来的人再看这批数据，结论是他多半在一堆仪器误差里，看见了自己想看见的东西。</p>
+<p>第谷是没看见，被当成了“没有”；胡克是有误差，被当成了“看见”。两个坑，正好在路的两边。</p>
+<h2 id="布拉德雷也看见了，日子却对不上"><a href="#布拉德雷也看见了，日子却对不上" class="headerlink" title="布拉德雷也看见了，日子却对不上"></a>布拉德雷也看见了，日子却对不上</h2><p>1725 年，莫利纽克斯和布拉德雷决定把胡克的实验重做一遍，看的还是那颗星。</p>
+<p>这回星星真的在动，一年一个来回，规规矩矩，摆幅约 20 角秒（1 角秒是 1 角分的六十分之一）。</p>
+<p>要不要开香槟？</p>
+<p>先别急。如果是视差，这颗星应该在十二月最偏南，六月最偏北。可他们看到的是三月最偏南，九月最偏北。</p>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/parallax/phase-sketch.svg" alt="手绘曲线图：横轴从十二月到次年十二月，纵轴为星星偏北或偏南。蓝色虚线是视差预期，六月最偏北；红色实线是实际看到的，九月最偏北，整整晚了三个月，黄色高亮标出这段错位"></p>
+<p><em>图 3：周期对，形状也对，只是晚了三个月。为了比较时间，两条曲线画成了一样高。</em></p>
+<p>周期对、形状对，就是差三个月。换个心急的人，可能就把它解释过去了。布拉德雷没有放过，最后想明白了。</p>
+<p>这件事下雨天就能体会。雨直着往下落，你站着不动，伞竖着打就行；你往前快走，雨就像从前面斜着打过来，伞得往前倾。</p>
+<p>地球带着望远镜往前跑，星光就是那场雨，镜筒也得往前倾一点点。倾多少，看的是地球往哪边<strong>跑</strong>；视差看的则是地球<strong>在哪里</strong>。绕圈的时候，速度的方向和位置的方向正好差四分之一圈，也就是三个月。</p>
+<p>这个现象叫<strong>光行差</strong>。他本来想找视差来证明地球在动，结果视差没找到，却从另一条路证明了地球在动，还顺便算出光从太阳到地球约需 8 分 12 秒。</p>
+<p>不过它帮不上测距的忙。伞往前倾多少，和雨是从多高的云里掉下来的没关系；光行差也不管星星远近，大家都偏一样多。布拉德雷扣掉它之后，剩下的部分估计不到半角秒，也就是说，这颗星至少在 40 万倍日地距离之外。</p>
+<p>第谷觉得荒唐的 7000 倍，原来还差得远。</p>
+<h2 id="别盯着一颗星，盯着两颗"><a href="#别盯着一颗星，盯着两颗" class="headerlink" title="别盯着一颗星，盯着两颗"></a>别盯着一颗星，盯着两颗</h2><p>又过了一百多年，答案才来。</p>
+<p>1838 年，德国的贝塞尔发表了天鹅座 61 的视差。这颗星并不亮，他选它，是因为它在天上挪得特别快。就像车窗外跑得快的多半是近处的树，这颗星很可能离我们近。</p>
+<p>更关键的是测法。他不去问“这颗星在天上的绝对位置是哪里”，而是量它<strong>和旁边两颗暗星隔多远</strong>。那两颗星看着挨在一起，其实远得多，正好充当拇指后面的那堵墙。</p>
+<p>妙处在于，光行差会让挨着的几颗星一起偏，偏得几乎一样多；望远镜歪了一点，它们也一起歪。两个位置一减，这些共同的误差就抵消了，剩下的才是近处那颗星自己的晃动。</p>
+<p>这种“不求绝对，只比相对”的办法，在别处也常见。看一种药有没有用，要拿没吃药的人来比；想知道改版有没有效果，得留一批没改的用户。道理是一样的：不用知道所有干扰是什么，只要它们对两边一视同仁，相减就行。</p>
+<p>代价也有。它量到的只是两者的差，要是背景星自己也不够远，结果就会偏小。贝塞尔当时就怀疑过其中一颗。后来的卫星数据还了它清白，两颗都够远；让两组结果不一致的，更像是温度变化对仪器的影响，正是前面说的“隔了半年”的麻烦。</p>
+<p>他花了一年左右，对着每颗背景星各量了上百次，最后得到 0.314 角秒，误差约 0.020。相当于隔着 16 公里，看一枚直径 2.5 厘米的硬币。</p>
+<p>今天的测量值是 0.286 角秒，约 11.4 光年。要是把日地距离缩成 1 厘米，这颗“近”星在 7 公里外。</p>
+<p>同一时期还有两个人也做到了。其中斯特鲁维的经历有点哭笑不得：他 1837 年公布的织女星视差是 0.125 角秒，和现代值 0.130 几乎一样；后来数据更多了，他反而改成了 0.261，错了一倍。近年有人重新分析他的数据，发现第一次能对，是两个方向上的误差碰巧抵消了。</p>
+<p>所以结果对了，不等于方法就稳了。</p>
+<h2 id="角度差一点，距离可不是差一点"><a href="#角度差一点，距离可不是差一点" class="headerlink" title="角度差一点，距离可不是差一点"></a>角度差一点，距离可不是差一点</h2><p>量到角度，距离就到手了：视差的角度越小，距离越远，两者正好是倒数关系。角度减半，距离翻倍。</p>
+<p>可倒数这东西，对误差很不客气。</p>
+<p>假设一颗星的视差量出来是 10，误差是正负 5（单位先不管，数字是为了好算编的）。对应的距离是 100。那么误差范围呢？</p>
+<ul>
+<li>视差要是 15，距离约 67。</li>
+<li>视差要是 5，距离就是 200。</li>
+</ul>
+<p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/parallax/inverse-sketch.svg" alt="手绘曲线图：横轴为视差，纵轴为距离，曲线随视差减小而陡升。横轴上 5、10、15 三点等距，对应纵轴 200、100、67，红色标出往远处多出 100，蓝色标出往近处只少 33"></p>
+<p><em>图 4：横轴上左右对称的误差，翻到纵轴上就歪了。数字为示意。</em></p>
+<p>往近处只差 33，往远处却差了 100。两边不再对称，“100 正负多少”这种写法就不合适了。要是误差再大点，量出来的视差可能是零，甚至是负数。负数不代表星星在你背后，只说明信号被噪声盖住了。</p>
+<p>所以星星太远的时候，天文学家不会直接拿倒数当距离。2015 年有篇论文专门讨论这件事，给的提醒是：误差超过视差本身的 20% 左右，就不能简单地翻个倒数了，得把“星星大致会分布在哪里”这类已有的知识一起算进去。</p>
+<p>平时也会碰到倒数。比如你估计自己每小时能处理 10 件事，误差正负 5 件，那 100 件事要多久？往好了想不到 7 小时，往坏了想是 20 小时。为什么工期总是往晚了偏，这算是其中一个小原因。</p>
+<h2 id="今天的眼睛有多大"><a href="#今天的眼睛有多大" class="headerlink" title="今天的眼睛有多大"></a>今天的眼睛有多大</h2><p>欧洲的盖亚卫星把这套办法做到了很夸张的程度。2022 年公布的第三批数据里，大约 14.6 亿个天体有了视差这类完整的测量。较亮的那些，误差只有 0.02 到 0.03 毫角秒，大约是贝塞尔的千分之一。</p>
+<p>即便如此，照倒数那笔账，星星远到三万光年，视差只剩 0.1 毫角秒，误差就已经占到两三成。再往外，就要靠“知道它本来有多亮，再看它显得多暗”这类间接的办法。而那些办法，起步时常常得先用视差校准。</p>
+<p>还有一次更像眨眼的实验。2020 年 4 月，新视野号探测器已经飞到冥王星外面，离地球约 47 倍日地距离。它和地面上的望远镜约好日子，各拍了一张比邻星。两张照片一比，比邻星在背景里跳开了大约 32 角秒。</p>
+<p>参与的科学家说，这次测量达不到科研精度。但它总算让两只眼睛差不多同时睁开了，不用再等半年。</p>
+<p>最后留一个可以真去试试的场景。你站在海边，想知道几公里外的灯塔有多远，手里只有一个量角器，大概能准到 1 度，再加两条腿。</p>
+<p>你会沿着海滩走 10 米，还是走 500 米？走完发现角度没变，你能说什么，不能说什么？灯塔后面要是刚好有一座更远的山，你又打算怎么用它？</p>
+<h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><ul>
+<li>Christopher M. Graney (2011). Regarding how Tycho Brahe noted the absurdity of the Copernican Theory regarding the Bigness of Stars, while the Copernicans appealed to God to answer that absurdity. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1112.1988">arXiv:1112.1988</a>。第谷的测量精度、星星大小、近 7000 倍与 700 多倍的推算、罗特曼的回应，以及望远镜中圆面为假象，均据此文相关段落；第谷原著未读。</li>
+<li>Todd Timberlake (2012). Seeing Earth’s Orbit in the Stars: Parallax and Aberration. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1208.2061">arXiv:1208.2061</a>。胡克的四次观测及后人评价、布拉德雷的三个月错位、8 分 12 秒、半角秒与 40 万倍，均据此文；两人原著未读。文中的月份由太阳与该星的方位关系推得，与该文给出的三个月错位一致。</li>
+<li>Mark J. Reid &amp; Karl M. Menten (2020). The First Stellar Parallaxes Revisited. <em>Astronomische Nachrichten</em>. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2009.11913">arXiv:2009.11913</a>。贝塞尔、斯特鲁维的数值、测量方法与重新分析据此文；另一位是亨德森，测的是半人马座 α。</li>
+<li>Coryn A. L. Bailer-Jones (2015). Estimating distances from parallaxes. <em>PASP</em>, 127, 994. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1507.02105">arXiv:1507.02105</a>。本文只读了摘要和检索到的段落。</li>
+<li>ESA. <a target="_blank" rel="noopener" href="https://www.cosmos.esa.int/web/gaia/dr3">Gaia Data Release 3 内容概要</a>，约 14.6 亿的数量据此；较亮天体的误差中位数据 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2306.08578">一篇使用该数据的论文</a> 转述。两处均只查阅了检索到的段落。</li>
+<li>Tod R. Lauer 等 (2025). A Demonstration of Interstellar Navigation Using New Horizons. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.21666">arXiv:2506.21666</a>。46.85 倍日地距离、约 32 角秒和“达不到科研精度”据此文；实验经过另见 <a target="_blank" rel="noopener" href="https://www.nasa.gov/solar-system/nasas-new-horizons-conducts-the-first-interstellar-parallax-experiment/">NASA 新闻稿</a>。</li>
+<li>瞳距据维基百科 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Pupillary_distance">Pupillary distance</a> 引用的 2012 年美国陆军人体测量数据，女性平均 61.7 毫米，男性平均 64.0 毫米。</li>
+</ul>
+<p>6 度、两百米、硬币、7 公里和三万光年处的误差占比是本文按几何关系的粗算；处理事情的例子和图 4 的数字为构造。图 1 至图 4 为作者绘制的示意图。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz">Lihq</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.lihq.xyz/2026/12/24/parallax/">https://blog.lihq.xyz/2026/12/24/parallax/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.lihq.xyz" target="_blank">Lihq - Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%A7%91%E5%AD%A6%E5%8F%B2/">科学史</a><a class="post-meta__tags" href="/tags/%E5%A4%A9%E6%96%87%E5%AD%A6/">天文学</a><a class="post-meta__tags" href="/tags/%E6%B5%8B%E9%87%8F/">测量</a></div><div class="post-share"><div class="social-share" data-image="https://blog-1256184194.file.myqcloud.com/img/202612/20261223-圣诞节前夜-bing.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AB%96%E8%B5%B7%E6%8B%87%E6%8C%87%EF%BC%8C%E7%9C%A8%E4%B8%A4%E4%B8%8B%E7%9C%BC"><span class="toc-number">1.</span> <span class="toc-text">竖起拇指，眨两下眼</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E5%8F%AA%E7%9C%BC%E7%9D%9B%E4%B8%8D%E5%A4%9F%E7%94%A8"><span class="toc-number">2.</span> <span class="toc-text">两只眼睛不够用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E8%B0%B7%E4%BB%80%E4%B9%88%E4%B9%9F%E6%B2%A1%E7%9C%8B%E8%A7%81"><span class="toc-number">3.</span> <span class="toc-text">第谷什么也没看见</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%A1%E5%85%8B%E7%9C%8B%E8%A7%81%E4%BA%86%EF%BC%8C%E5%8F%AF%E6%83%9C%E6%98%AF%E5%81%87%E7%9A%84"><span class="toc-number">4.</span> <span class="toc-text">胡克看见了，可惜是假的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%83%E6%8B%89%E5%BE%B7%E9%9B%B7%E4%B9%9F%E7%9C%8B%E8%A7%81%E4%BA%86%EF%BC%8C%E6%97%A5%E5%AD%90%E5%8D%B4%E5%AF%B9%E4%B8%8D%E4%B8%8A"><span class="toc-number">5.</span> <span class="toc-text">布拉德雷也看见了，日子却对不上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%AB%E7%9B%AF%E7%9D%80%E4%B8%80%E9%A2%97%E6%98%9F%EF%BC%8C%E7%9B%AF%E7%9D%80%E4%B8%A4%E9%A2%97"><span class="toc-number">6.</span> <span class="toc-text">别盯着一颗星，盯着两颗</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%92%E5%BA%A6%E5%B7%AE%E4%B8%80%E7%82%B9%EF%BC%8C%E8%B7%9D%E7%A6%BB%E5%8F%AF%E4%B8%8D%E6%98%AF%E5%B7%AE%E4%B8%80%E7%82%B9"><span class="toc-number">7.</span> <span class="toc-text">角度差一点，距离可不是差一点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8A%E5%A4%A9%E7%9A%84%E7%9C%BC%E7%9D%9B%E6%9C%89%E5%A4%9A%E5%A4%A7"><span class="toc-number">8.</span> <span class="toc-text">今天的眼睛有多大</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%A5%E6%BA%90"><span class="toc-number">9.</span> <span class="toc-text">来源</span></a></li></ol></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By Lihq</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></span></div><div class="footer_custom_text"><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/"><img class="icp-icon" src="/img/icp.png"><span>粤ICP备19004202号</span></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: '60c6f77248061e1b2d42',
+      clientSecret: '43652c3d2a62a639e679efaf12d176a7e70a6e45',
+      repo: 'lihq1403.github.io',
+      owner: 'lihq1403',
+      admin: ['lihq1403'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || '776d27bcf9d478c4899fbeae58dbd7c1'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk@1.8.0/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !true) {
+    if (true) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
