@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://blog.lihq.xyz/"/>
-  <updated>2026-12-24T05:12:24.009Z</updated>
+  <updated>2026-12-25T05:13:14.130Z</updated>
   <id>https://blog.lihq.xyz/</id>
   
   <author>
@@ -15,6 +15,33 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>孔多塞悖论：三个人举手选饭店，怎么就选不出来</title>
+    <link href="https://blog.lihq.xyz/2026/12/25/condorcet-paradox/"/>
+    <id>https://blog.lihq.xyz/2026/12/25/condorcet-paradox/</id>
+    <published>2026-12-25T05:13:00.000Z</published>
+    <updated>2026-12-25T05:13:14.130Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="/assets/js/Meting.min.js"></script><h2 id="今晚吃什么，举手表决"><a href="#今晚吃什么，举手表决" class="headerlink" title="今晚吃什么，举手表决"></a>今晚吃什么，举手表决</h2><p>三个朋友下班约饭，候选有三家：火锅、烧烤、日料。谁也不想独断，那就少数服从多数。</p><p>甲最想吃火锅，其次烧烤，最后日料。乙最想吃烧烤，其次日料，最后火锅。丙最想吃日料，其次火锅，最后烧烤。（人和排序都是我编的，为了好算。）</p><p>三家店各有一个人最想去，直接投是 1 比 1 比 1。那就两家两家地比，总能比出来吧。</p><p>先比火锅和烧烤。甲选火锅，乙选烧烤，丙在这两家里更想吃火锅。火锅 2 比 1 赢。</p><p>再比烧烤和日料。甲、乙都更想吃烧烤，烧烤 2 比 1 赢。</p><p>火锅赢了烧烤，烧烤赢了日料，那火锅肯定也赢日料了？为了保险，再举一次手。</p><p>乙选日料，丙选日料。日料 2 比 1，赢了火锅。</p><p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/condorcet-paradox/cycle-sketch.svg" alt="手绘示意：左边是甲、乙、丙三张卡片，分别写着火锅大于烧烤大于日料、烧烤大于日料大于火锅、日料大于火锅大于烧烤；右边是火锅、烧烤、日料三个圆，红色箭头从火锅指向烧烤、从烧烤指向日料、从日料指回火锅，每条都标着 2 比 1"></p><p><em>图 1：每个人心里的排序都清清楚楚，合起来却成了一个圈。例子为构造。</em></p><p>停一下想想，这里是谁出了错？</p><p>没有人。三个人各自的想法都很正常：喜欢 A 胜过 B，喜欢 B 胜过 C，于是喜欢 A 胜过 C。这种“能排成一条线”的性质，叫<strong>传递性</strong>。每个人都有它，可“多数人的意见”没有。</p><h2 id="像极了石头剪刀布"><a href="#像极了石头剪刀布" class="headerlink" title="像极了石头剪刀布"></a>像极了石头剪刀布</h2><p>这个圈我们从小就见过。石头赢剪刀，剪刀赢布，布赢石头，谁也不是最强的。</p><p>平时我们默认“比较”这件事是可以排队的。身高能排，分数能排，价格能排。所以听到“多数人觉得火锅比烧烤好，多数人觉得烧烤比日料好”，会自动接上“那多数人觉得火锅最好”。</p><p>问题出在“多数人”三个字上。三次举手里，赢的那两个人每次都不是同一拨：</p><ul><li>火锅赢烧烤，靠的是甲和丙。</li><li>烧烤赢日料，靠的是甲和乙。</li><li>日料赢火锅，靠的是乙和丙。</li></ul><p>“多数”不是一个固定的人，它每一轮都换了成员。把三句话接起来，等于把三拨不同的人当成了同一个人在说话。</p><p>这个现象叫<strong>孔多塞悖论</strong>，也叫投票循环。这里和石头剪刀布也有一处不一样：猜拳的圈是规则写死的，饭店这个圈是三个人的排序恰好凑出来的。换一组排序，圈可能就没了，这一点后面要用。</p><h2 id="谁排表决顺序，谁说了算"><a href="#谁排表决顺序，谁说了算" class="headerlink" title="谁排表决顺序，谁说了算"></a>谁排表决顺序，谁说了算</h2><p>饭总得吃。于是有人提议：别比三次了，先拿两家比，赢的再和第三家比，两轮定下来。</p><p>听着很公平。那先比哪两家？</p><p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/condorcet-paradox/agenda-sketch.svg" alt="手绘示意：三行流程。第一行先比火锅和烧烤，火锅赢，再和日料比，日料赢，最后去吃日料；第二行先比烧烤和日料，烧烤赢，再和火锅比，火锅赢，最后吃火锅；第三行先比日料和火锅，日料赢，再和烧烤比，烧烤赢，最后吃烧烤。每行第二轮才上场的那家标红"></p><p><em>图 2：三种顺序，三个结果。每个人的想法始终没变。</em></p><p>三种排法，三家店各赢一次。规律很简单：<strong>留到最后才上场的那个赢</strong>。因为在一个圈里，每家店都刚好能赢一家、输一家，后上场的只需要打一场，对手还是它恰好能赢的那个。</p><p>所以，如果甲是那个“我来主持一下”的人，他只要说一句“咱们先在烧烤和日料里挑一个吧”，火锅就到手了。没有人被强迫，每一轮都是老老实实的多数票。</p><p>投票的人也可以反过来利用这一点。假设顺序是先比火锅和烧烤。甲要是照实投火锅，火锅进第二轮，然后输给日料，那可是他最不想吃的。可如果甲第一轮违心地投烧烤，烧烤 2 比 1 进第二轮，再赢日料。甲吃到了第二想吃的，比“说实话”的结果强。</p><p>到这里可以回头看一个平时不太会问的问题：一次表决的结果，有多少来自大家的想法，有多少来自表决的顺序？</p><p>开会时“先表决修正案，再表决原案”这类程序，看着只是流程，在意见成圈的时候，它就是结果本身。</p><h2 id="换一种数法行不行"><a href="#换一种数法行不行" class="headerlink" title="换一种数法行不行"></a>换一种数法行不行</h2><p>两两对决会转圈，那换一种计票的办法呢？</p><p>让每个人只投自己最想去的：三家各 1 票，平。</p><p>让每个人给第一名 2 分、第二名 1 分、第三名 0 分，再加总：每家都是 3 分，还是平。</p><p>对这三个人来说，平局其实是最老实的答案。三种排序完全对称，没有任何理由让某一家胜出。两两对决加固定顺序之所以能“选出来”，是因为顺序里偷偷塞了一个理由。</p><p>打分加总的办法，是 18 世纪法国人博尔达提出的。发现投票会转圈的，是和他同在法国科学院的孔多塞侯爵，写在 1785 年一本讨论多数表决的书里。孔多塞主张，如果有一个选项能在两两对决里赢下其他所有选项，就该选它。这样的选项现在叫<strong>孔多塞赢家</strong>。他同时也发现了麻烦：这样的选项不一定存在，今晚的饭局里就没有。</p><p>两种思路各有各的漏洞。孔多塞的办法可能选不出人；博尔达的办法总能给出分数，但加进来或拿掉一个本来就选不上的选项，可能让其余选项的名次对调。</p><p>那有没有一种汇总办法，能把这些毛病都躲开？</p><p>1951 年，经济学家阿罗给了一个让人泄气的答案。只要选项有三个或更多，任何一种“把每个人的排序合成一个集体排序”的规则，都没法同时做到下面四条：</p><ol><li>大家怎么排都能处理，不挑输入。</li><li>所有人都觉得 A 比 B 好，集体排序里 A 就在 B 前面。</li><li>A 和 B 谁在前，只看大家怎么排这两个，和第三个选项无关。</li><li>不是某一个人说了算。</li></ol><p>这就是<strong>阿罗不可能定理</strong>。孔多塞的圈不是多数表决独有的毛病，它是一个更普遍的限制最早露出来的一角。</p><p>需要说明，这个定理限定得很细。它说的是只用“排序”这种信息的规则；如果允许每个人说出喜欢的程度，比如打分，就不在它管的范围里，当然那样又会带来别的问题，比如怎么防止有人故意打极端分。它也没有说投票没有意义，只是说别指望有一种规则在所有情况下都无可挑剔。</p><h2 id="2021-年，明尼阿波利斯"><a href="#2021-年，明尼阿波利斯" class="headerlink" title="2021 年，明尼阿波利斯"></a>2021 年，明尼阿波利斯</h2><p>说了半天都是编的例子。真实的选举里出现过吗？</p><p>出现过，而且是被翻选票翻出来的。2021 年美国明尼阿波利斯市第 2 选区选市议员，用的是让选民给候选人排序的选票。因为选票上有完整的排序，事后可以把任意两个人拎出来单独比。</p><p>两位数学研究者大卫·麦丘恩和洛丽·麦丘恩这么做了。五位候选人里排名靠前的三位，结果是这样的：</p><ul><li>阿拉布对戈登，4324 比 4098，阿拉布赢。</li><li>戈登对沃洛巴，3708 比 3635，戈登赢。</li><li>沃洛巴对阿拉布，4056 比 4037，沃洛巴赢。</li></ul><p>转了一圈。最后一场只差 19 票。（每场的总票数不一样，是因为有的选民没有把这两个人都排进去。）</p><p>按当地的计票规则，当选的是沃洛巴。论文里顺手算了一下：按博尔达的打分法，赢的会是阿拉布。同一批选票，换一种规则，换一个人，而且很难说哪个结果“才是民意”。</p><p>不过两位作者也强调了另一面。在他们查过的两百多场这类排序选举里，没有孔多塞赢家的只有这一场，他们称之为就其所知美国政治选举中第一例有记录的此类情形。</p><p>这就有点奇怪了。按理论算，转圈并不算罕见：三个选项、三个投票人，假设每个人的排序都是随便抽的，一共 216 种组合，其中 12 种会成圈，约 5.6%；人数越多，这个比例越往 8.8% 靠。现实怎么低了这么多？</p><h2 id="空调开几度，为什么不吵成一个圈"><a href="#空调开几度，为什么不吵成一个圈" class="headerlink" title="空调开几度，为什么不吵成一个圈"></a>空调开几度，为什么不吵成一个圈</h2><p>换个场景。办公室里三个人商量空调开几度，候选是 22、24、26 度。</p><p>怕热的那位最想 22 度，退一步 24 度，最不想 26 度。怕冷的那位反过来。居中的最想 24 度。</p><p>有没有人会这样排：最想 22 度，其次 26 度，最不想 24 度？“要么冷一点，要么热一点，就是别不冷不热。”不能说绝对没有，但很少见。</p><p>原因是这三个选项天然排在一条线上，每个人在这条线上有一个最舒服的点，离这个点越远越不乐意。把每个人的喜好画成线，都只有一个山顶，这叫<strong>单峰偏好</strong>。</p><p><img src="https://blog-1256184194.file.myqcloud.com/img/202612/condorcet-paradox/peaks-sketch.svg" alt="手绘示意，左右两栏。左栏横轴是 22、24、26 度，三条线分别在三个位置达到最高点，每条线只有一个山顶，注明两两表决不会转圈；右栏横轴是火锅、烧烤、日料，甲和乙的线各有一个山顶，丙的红线两头高中间低，黄色高亮标出中间的谷"></p><p><em>图 3：温度能排成一条线，大家的喜好各有一个山顶。三家店排不出这样的线，总有人的喜好中间低两头高。例子为构造。</em></p><p>1948 年，苏格兰经济学家邓肯·布莱克指出：如果所有人的偏好在同一条线上都是单峰的，两两表决就不会转圈。人数是单数时，站在正中间那个人最想要的选项，能赢下其他所有选项。空调的例子里就是 24 度：它对 22 度，怕冷的和居中的都投它；它对 26 度，怕热的和居中的都投它。</p><p>回头看火锅、烧烤、日料。它们没有一条大家公认的线。图 3 右边按“火锅、烧烤、日料”排，丙的线中间塌下去；换一种排法，塌下去的会变成甲或者乙，反正躲不掉。</p><p>现实里的很多争论，大家心里多少有一条差不多的线：预算多一点还是少一点，政策偏这边还是偏那边。只要这条线大体存在，圈就不容易出现。前面那个 8.8% 是按“每个人随便排”算的，而真实的人不是随便排的。</p><p>反过来，这也提示了什么时候要当心：<strong>选项之间没有一条公认的线的时候</strong>。比如三个方案各在不同方面占优，或者一件事里其实掺着两个争论。这时候如果表决很顺利地出了结果，不妨多问一句，换个表决顺序还会是它吗？</p><h2 id="一个人也能把自己绕进去"><a href="#一个人也能把自己绕进去" class="headerlink" title="一个人也能把自己绕进去"></a>一个人也能把自己绕进去</h2><p>最后把“三个人”换成“一个人的三条标准”。</p><p>假设你在三套出租房里挑（数字是编的）：</p><table><thead><tr><th></th><th>租金</th><th>通勤</th><th>面积</th></tr></thead><tbody><tr><td>A</td><td>最便宜</td><td>居中</td><td>最小</td></tr><tr><td>B</td><td>居中</td><td>最远</td><td>最大</td></tr><tr><td>C</td><td>最贵</td><td>最近</td><td>居中</td></tr></tbody></table><p>两两比，看谁在更多的标准上占优。A 对 B：租金、通勤都是 A 好，A 赢。B 对 C：租金、面积都是 B 好，B 赢。C 对 A：通勤、面积都是 C 好，C 赢。</p><p>又是一个圈。这大概是“越比越纠结”的一种来历：每次只看两套，都能说出一个更好的，可就是转不出来。</p><p>这里和投票有一处关键的不同，得说清楚。三个朋友一人一票，没法说甲的一票比乙的更重。可一个人的三条标准是可以称重的：租金差 200 块和差 2000 块不是一回事，通勤差 5 分钟和差 50 分钟也不是一回事。只数“赢了几条”，等于把这些差距都抹成了一样大。把差多少也算进去，圈常常就散了。</p><p>顺着这一点，留一个问题。朋友之间约饭，其实也不只有“举手”这一种信息：有人只是“都行，略微想吃火锅”，有人是“今天真的吃不了辣”。一人一票把这些都抹平了。那在哪些场合，我们明知道会丢掉这些信息，仍然坚持一人一票？这样做换来的是什么？</p><h2 id="来源"><a href="#来源" class="headerlink" title="来源"></a>来源</h2><ul><li>Christian List. Social Choice Theory. <em>Stanford Encyclopedia of Philosophy</em>. <a href="https://plato.stanford.edu/entries/social-choice/">链接</a>。孔多塞 1785 年著作（中文可译为《论分析在多数表决概率上的应用》）、博尔达计数及其与“无关选项独立性”的冲突、阿罗定理的条件（Arrow 1951/1963）、布莱克 1948 年的单峰偏好，均据此条目；本文只查阅了条目的前半部分，孔多塞、博尔达、阿罗和布莱克的原著未读。条目列出的阿罗条件是五条，本文把其中“集体排序须完整且传递”一条并进了“合成一个集体排序”的说法里。</li><li>David McCune &amp; Lori McCune (2021). The Curious Case of the 2021 Minneapolis Ward 2 City Council Election. <a href="https://arxiv.org/abs/2111.09846">arXiv:2111.09846</a>。三组两两对决的票数、按不同规则的赢家、“两百多场选举中仅此一例”和“就其所知第一例”的说法据此文。</li><li>维基百科 <a href="https://en.wikipedia.org/wiki/Condorcet_paradox">Condorcet paradox</a>。随机排序假设下 3 人时约 5.56%、人数趋于无穷时约 8.77% 的数值据此条目转引的 Gehrlein 等人的结果，原始论文未读。该条目还汇总了一些规模较小的投票研究，其中出现循环的比例更高，统计口径各不相同，本文没有展开。</li><li>布莱克关于“中间那个人最想要的选项会赢”的结论通常称为中位选民定理，出自 Duncan Black (1948). On the Rationale of Group Decision-making. <em>Journal of Political Economy</em>, 56(1)。原文未读，按通行表述转述。</li></ul><p>216 种组合里有 12 种成圈，是本文自己数的：两个方向的圈各对应 3 种排序分给 3 个人，共 2 × 6 = 12 种。约饭、空调和租房的例子为构造。图 1 至图 3 为作者绘制的示意图。</p>]]></content>
+    
+    <summary type="html">
+    
+      三个朋友少数服从多数选饭店，火锅赢烧烤，烧烤赢日料，日料又赢了火锅。每个人的想法都清清楚楚，合起来却成了一个圈；这时候谁排表决顺序，谁就定了结果。
+    
+    </summary>
+    
+    
+      <category term="认知扩展" scheme="https://blog.lihq.xyz/categories/%E8%AE%A4%E7%9F%A5%E6%89%A9%E5%B1%95/"/>
+    
+    
+      <category term="社会选择" scheme="https://blog.lihq.xyz/tags/%E7%A4%BE%E4%BC%9A%E9%80%89%E6%8B%A9/"/>
+    
+      <category term="投票" scheme="https://blog.lihq.xyz/tags/%E6%8A%95%E7%A5%A8/"/>
+    
+      <category term="决策" scheme="https://blog.lihq.xyz/tags/%E5%86%B3%E7%AD%96/"/>
+    
+  </entry>
   
   <entry>
     <title>视差：眨眨眼，就能量出星星有多远</title>
@@ -513,34 +540,6 @@
     
     
       <category term="分享" scheme="https://blog.lihq.xyz/categories/%E5%88%86%E4%BA%AB/"/>
-    
-    
-      <category term="php" scheme="https://blog.lihq.xyz/tags/php/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>看看yield</title>
-    <link href="https://blog.lihq.xyz/2022/10/27/look-yield/"/>
-    <id>https://blog.lihq.xyz/2022/10/27/look-yield/</id>
-    <published>2022-10-27T15:00:00.000Z</published>
-    <updated>2025-09-18T07:56:12.968Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><script class="meting-secondary-script-marker" src="/assets/js/Meting.min.js"></script><h1 id="看看yield"><a href="#看看yield" class="headerlink" title="看看yield"></a>看看yield</h1><h2 id="缘由"><a href="#缘由" class="headerlink" title="缘由"></a>缘由</h2><p>在看hyperf源码时，发现了一个 CoordinatorManager::until(Constants::WORKER_START)-&gt;yield();</p><p>突然想到yield</p><p>很早之前就听说过这玩意，一直没咋去认真看看，印象只停留在foreach的内存优化上</p><p>看了一些文章，还是有些懵懵懂懂的，希望以后真的吃透后再写个自己的理解吧</p><h2 id="转载"><a href="#转载" class="headerlink" title="转载"></a>转载</h2><blockquote><p>个人认为不错的文章</p></blockquote><ul><li><a href="https://learnku.com/articles/45033">PHP yield 协程 生成器用法探究 (一)</a></li><li><a href="https://learnku.com/articles/46368">PHP yield from 生成器用法探究 (二)</a></li><li><a href="https://learnku.com/articles/46508">PHP yield 高级用法—同步编码，异步执行</a></li><li><a href="https://www.laruence.com/2015/05/28/3038.html">在PHP中使用协程实现多任务调度</a></li><li><a href="https://learnku.com/laravel/t/1442/php-using-yield-to-achieve-asynchronous-web-server">PHP用yield实现异步Webserver</a></li></ul><h2 id="嘻嘻"><a href="#嘻嘻" class="headerlink" title="嘻嘻"></a>嘻嘻</h2><p>最近心情不行，偷个懒</p>]]></content>
-    
-    <summary type="html">
-    
-      
-      
-        &lt;link rel=&quot;stylesheet&quot; class=&quot;aplayer-secondary-style-marker&quot; href=&quot;/assets/css/APlayer.min.css&quot;&gt;&lt;script src=&quot;/assets/js/APlayer.min.js&quot; cla
-      
-    
-    </summary>
-    
-    
-      <category term="分享" scheme="https://blog.lihq.xyz/categories/%E5%88%86%E4%BA%AB/"/>
-    
-      <category term="转载" scheme="https://blog.lihq.xyz/categories/%E5%88%86%E4%BA%AB/%E8%BD%AC%E8%BD%BD/"/>
     
     
       <category term="php" scheme="https://blog.lihq.xyz/tags/php/"/>
